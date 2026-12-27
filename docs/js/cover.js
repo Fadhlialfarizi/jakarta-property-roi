@@ -17,6 +17,7 @@ const LAYER_OPTIONS = [
 ];
 
 const TAB_OPTIONS = [
+  { key: 'temuan', label: 'Temuan utama', desc: 'Lima hal yang terlihat dari data' },
   { key: 'wilayah', label: 'Peta Interaktif', desc: 'Choropleth 267 kelurahan' },
   { key: 'kalkulator', label: 'Kalkulator ROI', desc: 'Monte Carlo & perbandingan aset' },
   { key: 'data', label: 'Sumber & Data', desc: 'Metodologi, Moran & impor CSV' },
