@@ -15,6 +15,7 @@ import { hitungRiak, renderEfekTetangga } from './efek-tetangga.js';
 import { renderRingkasan, renderProfil } from './wilayah.js';
 import { renderTemuan, renderMetode } from './temuan.js';
 import { calculatePropertyRoi, compareAlternativeAssets, checkAssumptionWarnings, solveDecisionTargets, compareBuyVsRent, evaluateInvestmentMetrics } from './roi-engine.js';
+import { bukaBanding } from './banding.js';
 import { runMonteCarloSimulation } from './monte-carlo.js';
 import { pasangKawasan, renderKawasan } from './kawasan.js';
 import { analyzeSpatialPricing, analyzeSpatialNjop, parseUserListingCsv, buildBlankListingCsvTemplate } from './spatial-stats.js';
@@ -458,6 +459,15 @@ function refreshWilayahPanel() {
       onPilih: pilih,
       onTutup: () => selectKelurahan(null, true),
       onHitung: hitungDiSini,
+      onBanding: (k) => bukaBanding({
+        kelurahan: daratan,
+        trMap,
+        amMap,
+        swMap: state.spatialWeights.kelurahan,
+        awal: k.kode_kel,
+        onHitung: hitungDiSini,
+        onBuka: pilih,
+      }),
     });
   } else {
     const aktif = isScreenerActive();

@@ -339,7 +339,7 @@ export function renderProfil(host, c) {
       <tbody>${tetangga.map((k) => `<tr><td><button type="button" class="link-inline" data-pick-kel="${k.kode_kel}">${k.nama_kel}</button></td>
         ${adaHarga ? `<td class="num">${Number(k.median_harga_m2_idr) > 0 ? `${jt(k.median_harga_m2_idr)} jt` : '–'}</td>` : ''}
         <td class="num">${jt(k.resmi.nj[2])} jt</td><td class="num">${totalBanjir(k.resmi)}</td><td class="num">${c.trMap[k.kode_kel]?.d != null ? `${fmtNum(c.trMap[k.kode_kel].d, 1)} km` : '–'}</td></tr>`).join('')}</tbody></table>`) : ''}
-    <div class="aksi-bawah"><button type="button" class="btn btn-lamp btn-full" data-aksi="hitung">Hitung ROI di ${item.nama_kel}</button></div>`;
+    <div class="aksi-bawah">${laut ? '' : '<button type="button" class="btn btn-ghost" data-aksi="banding">Bandingkan</button>'}<button type="button" class="btn btn-lamp btn-full" data-aksi="hitung">Hitung ROI di ${item.nama_kel}</button></div>`;
 
   pasangFoto(host, item.nama_kel);
   ingatLipat(host);
@@ -349,5 +349,6 @@ export function renderProfil(host, c) {
   host.querySelector('[data-aksi="tutup"]').addEventListener('click', c.onTutup);
   host.querySelector('[data-aksi="riak"]')?.addEventListener('click', c.onRiak);
   host.querySelector('[data-aksi="hitung"]').addEventListener('click', () => c.onHitung(item));
+  host.querySelector('[data-aksi="banding"]')?.addEventListener('click', () => c.onBanding(item));
   for (const b of host.querySelectorAll('[data-pick-kel]')) b.addEventListener('click', () => c.onPilih(b.dataset.pickKel));
 }
