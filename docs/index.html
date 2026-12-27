@@ -17,6 +17,7 @@
   <meta name="twitter:description" content="Peta vektor 267 kelurahan DKI Jakarta, analisis spasial Moran/LISA, dan kalkulator ROI properti residensial." />
   <meta name="twitter:image" content="https://muhamad-fadhli-alfarizi.github.io/jakarta-property-roi/og-image.svg" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060A12' stroke='%232A3858' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23FFB547'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/kepekaan.css" />
   <link rel="stylesheet" href="css/tokens.css?v=25" />
   <link rel="stylesheet" href="css/base.css?v=25" />
   <link rel="stylesheet" href="css/components.css?v=25" />
@@ -390,7 +391,12 @@
               <p class="calc-sentence" id="calc-sentence"></p>
               <p class="calc-subline" id="calc-total-line"></p>
               <p class="calc-subline" id="calc-rent-note" hidden>Tanpa sewa, hasil hanya berasal dari kenaikan harga dikurangi biaya.</p>
+              <div class="seg hasil-tampilan" role="group" aria-label="Tampilan hasil">
+                <button type="button" class="seg-btn is-active" data-hasil="sebaran" aria-pressed="true">Sebaran hasil</button>
+                <button type="button" class="seg-btn" data-hasil="kepekaan" aria-pressed="false">Yang paling berpengaruh</button>
+              </div>
               <div class="svg-chart" id="calc-mc-chart"></div>
+              <div id="calc-kepekaan" hidden></div>
               <div id="calc-warnings"></div>
               <div class="tombol-baris">
                 <button type="button" class="btn btn-ghost" id="btn-calc-save-a" title="Simpan hasil ini untuk dibandingkan dengan isian berikutnya">Simpan sebagai A</button>
