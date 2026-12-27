@@ -16,6 +16,7 @@ import { renderRingkasan, renderProfil } from './wilayah.js';
 import { renderTemuan, renderMetode } from './temuan.js';
 import { calculatePropertyRoi, compareAlternativeAssets, checkAssumptionWarnings, solveDecisionTargets, compareBuyVsRent, evaluateInvestmentMetrics } from './roi-engine.js';
 import { runMonteCarloSimulation } from './monte-carlo.js';
+import { pasangKawasan, renderKawasan } from './kawasan.js';
 import { analyzeSpatialPricing, analyzeSpatialNjop, parseUserListingCsv, buildBlankListingCsvTemplate } from './spatial-stats.js';
 import { renderMonteCarloSvg, renderAssetCompareSvg, renderBuyVsRentSvg } from './charts.js';
 import {
@@ -56,6 +57,7 @@ const state = {
   transitAccess: null,
   amenities: null,
   demographics: null,
+  modelLokal: null,
   official: null,
   lingkungan: null,
   screener: { ...SCREENER_KOSONG },
@@ -269,11 +271,22 @@ function pilihBagianData(bagian) {
   document.querySelectorAll('[data-isi]').forEach((el) => {
     const show = el.dataset.isi === bagian;
     el.hidden = !show;
+    // Kanvas baru punya ukuran setelah bagiannya tampil
+    if (show && bagian === 'kawasan') renderDataTab();
     if (show) replayAnim(el, 'is-subtab-entering');
   });
 }
 
 function renderDataTab() {
+  renderKawasan(document.getElementById('data-kawasan'), {
+    data: state.modelLokal,
+    geojson: state.kelGeojson,
+    kelurahan: state.repoRegionMetrics.kelurahan,
+    onPeta: (lapisan) => {
+      setMetric(lapisan);
+      switchTab('wilayah');
+    },
+  });
   renderDataTabContent(state.market, state.benchmarks, state.activeRegionMetrics, state.spatialAnalysis, state.contextLines, state.mediaMeta, state.transitAccess, state.demographics, state.amenities, state.official, state.lingkungan);
   renderEfekTetangga(document.getElementById('data-efek'), state.modelSpasial);
   document.querySelector('[data-aksi="peta-efek"]')?.addEventListener('click', () => {
@@ -1456,6 +1469,7 @@ async function boot() {
   const mediaJson = await mediaRes.json();
   state.mediaMap = mediaJson.items || {};
   state.mediaMeta = mediaJson.metadata || null;
+  state.modelLokal = await pasangKawasan(state.repoRegionMetrics);
 
   let initialMetrics = state.repoRegionMetrics;
   if (IS_DEV) {
@@ -1552,6 +1566,8 @@ async function boot() {
         shortLine = `${valText} dalam 1 km`;
       } else if (m === 'lisa' && !isEmpty) {
         shortLine = LISA_NAMA[state.spatialAnalysis.lisaByKode[item.kode_kel].klaster];
+      } else if (m === 'kawasan' && !isEmpty) {
+        shortLine = `${item.lok.kw + 1}. ${state.modelLokal.kawasan.daftar[item.lok.kw].nama}`;
       } else if (m === 'klaster') {
         shortLine = item.resmi?.k === null ? 'Tidak ikut klaster' : state.official.klaster.label[item.resmi.k];
         isEmpty = item.resmi?.k === null;

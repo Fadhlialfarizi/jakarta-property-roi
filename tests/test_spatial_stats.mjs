@@ -239,7 +239,7 @@ test('tiap lapisan peta punya nama, penjelasan, kelompok, dan nilai dari data re
   const menteng = { kode_kel: kode, resmi: resmi[kode], ling: ling[kode], mdl: baca('spatial_models_jakarta').kelurahan[kode] };
   for (const [m, l] of Object.entries(LAPISAN)) {
     assert.ok(l.nama && l.ket && GRUP_LAPISAN.includes(l.grup), m);
-    if (l.sampel || m === 'lisa') continue;
+    if (l.sampel || ['lisa', 'kawasan', 'lokal'].includes(m)) continue; // kawasan dan lokal diuji di test_kawasan.mjs
     assert.ok(Number.isFinite(pembacaNilai(m, { trMap, amMap })(menteng)), m);
   }
 });

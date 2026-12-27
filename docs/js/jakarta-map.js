@@ -19,6 +19,9 @@ export function rampForMetric(metricKey) {
 }
 
 export const KLASTER_COLORS = ['#E69F2A', '#36B398', '#5B93EE', '#D96B52'];
+/** Diisi kawasan.js. Empat warna cukup: kawasan bersebelahan selalu berbeda, dan nomornya ditulis di peta. */
+export const KAWASAN = [];
+export const FAKTOR_WARNA = { scbd: '#E69F2A', padat: '#36B398', tinggi: '#5B93EE', stasiun: '#D96B52', tidak: '#2A3553' };
 /** Metrik yang sebarannya miring: warna mengikuti log1p agar kelurahan bernilai kecil tetap terbedakan. */
 export const LOG_METRICS = new Set(['njop', 'padat', 'banjir', 'harga', 'harian', 'hijau']);
 
@@ -168,8 +171,10 @@ function unionBbox(items) {
 
 export function colorForValue(val, scale, metricKey) {
   if (metricKey === 'lisa') return LISA_COLORS[val] || null;
+  if (metricKey === 'lokal') return FAKTOR_WARNA[val] || null;
   if (val === null || val === undefined || Number.isNaN(Number(val))) return null;
   if (metricKey === 'klaster') return KLASTER_COLORS[val] || null;
+  if (metricKey === 'kawasan') return KLASTER_COLORS[KAWASAN[val]?.warna] || null;
   const n = Number(val);
   if (n < 0 && scale.minNeg < 0) {
     const t = Math.min(1, Math.max(0, Math.abs(n) / Math.abs(scale.minNeg)));
@@ -199,6 +204,8 @@ export function getMetricValue(item, lisaItem, metricKey, transitItem = null, am
   if (metricKey === 'banjir') return item.resmi ? totalBanjir(item.resmi) : null;
   if (metricKey === 'padat') return item.resmi?.pd ?? null;
   if (metricKey === 'klaster') return item.resmi?.k ?? null;
+  if (metricKey === 'kawasan') return item.lok?.kw ?? null;
+  if (metricKey === 'lokal') return item.lok?.fk ?? null;
   if (metricKey === 'tinggi') return item.ling?.el ?? null;
   if (metricKey === 'hijau') return item.ling?.hj ?? null;
   if (metricKey === 'harian') return item.ling && item.ling.bl !== null ? item.ling.bl + item.ling.mk : null;
@@ -458,6 +465,7 @@ export function createCityLightMap({
   }
 
   function computeColorScale() {
+    if (currentMetric === 'lokal') return { minPos: 0, maxPos: 1, minNeg: 0, hasNeg: false, hasData: true };
     if (currentMetric === 'lisa') {
       return { minPos: 0, maxPos: 1, minNeg: 0, hasNeg: false, hasData: Boolean(currentAnalysis?.status === 'aktif') };
     }
@@ -900,8 +908,26 @@ export function createCityLightMap({
       ctx.fillText(lbl, sx, sy - 14);
     }
 
+    // Nomor kawasan ditulis di peta karena warnanya dipakai lebih dari sekali
+    if (currentMetric === 'kawasan' && currentScope === 'mainland' && !hasSelection) {
+      ctx.font = '600 13px "Geist", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      KAWASAN.forEach((k, i) => {
+        const [sx, sy] = worldToScreen(...toWorld(k.label[0], k.label[1]));
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 12, 0, Math.PI * 2);
+        ctx.fillStyle = '#060A12';
+        ctx.fill();
+        ctx.fillStyle = '#EFF3FA';
+        ctx.fillText(String(i + 1), sx, sy + 0.5);
+      });
+      ctx.textBaseline = 'alphabetic';
+    }
+
     // Nama kota membantu orientasi selama peta belum diperbesar
-    if (currentScope === 'mainland' && !hasSelection && !stationFocus && cam.scale < minScale * 1.7) {
+    if (currentScope === 'mainland' && !hasSelection && !stationFocus && currentMetric !== 'kawasan' && cam.scale < minScale * 1.7) {
       ctx.font = '600 12px "Geist", system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.lineWidth = 3.6;

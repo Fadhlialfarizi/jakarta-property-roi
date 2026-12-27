@@ -52,6 +52,8 @@ Antarmuka menggunakan tema **"CITY LIGHT"**: gelap, tenang, cepat, peta jadi pus
 
 ### Klaster Wilayah & Pola Spasial NJOP
 - **Klaster:** K-Means pada 5 ukuran terstandar (log NJOP median, log rasio kuartil NJOP, log kepadatan, log banjir, jarak stasiun) untuk 261 kelurahan daratan. Empat klaster dipilih karena paling jelas di antara yang stabil: silhouette `0,287`, kestabilan bootstrap `0,834`. Kesesuaian dengan Ward hanya `0,28`, jadi klaster adalah ringkasan, bukan batas tegas, dan tidak dipakai untuk menilai ROI.
+- **Kawasan yang menyambung (`local_models_jakarta.json`):** Ward dengan syarat bertetangga pada lima ukuran yang sama. Delapan kawasan utuh menjelaskan `45%` perbedaan antarkelurahan. K-Means menjelaskan `51%`, tetapi empat klasternya terpencar jadi 33 potongan. Kawasan kesembilan hanya menambah `0,8` poin.
+- **Pengaruh lokal (MGWR):** tiap faktor punya jangkauan sendiri. AICc `338,5`, lebih baik dari GWR `392,8` dan regresi biasa `472,8`. Jarak ke SCBD, kepadatan, dan ketinggian bersifat setempat (46 sampai 70 kelurahan terdekat). Banjir dan ruang hijau tidak jelas pengaruhnya.
 - **Moran's I log NJOP:** `0,647` (Queen, 999 permutasi, `p = 0,001`). LISA dengan 1.999 permutasi dan koreksi FDR 5%: 27 kelurahan tinggi-tinggi, 30 rendah-rendah, 204 tidak signifikan. NJOP ditetapkan per zona, jadi sebagian pola bisa berasal dari cara penetapannya.
 
 ### Efek Tetangga (model spasial NJOP)
@@ -95,6 +97,9 @@ python data-pipeline/build_spatial_models.py
 
 # 4c. (Opsional) Ambil ulang ketinggian, ruang hijau, toko, & tempat makan (pustaka standar, sekitar 10 menit)
 python data-pipeline/fetch_lingkungan.py
+
+# 4c-2. (Opsional) Hitung ulang kawasan & MGWR (butuh numpy, scipy, scikit-learn, mgwr; sekitar 3 menit)
+python data-pipeline/build_local_models.py
 
 # 4d. (Opsional) Ambil ulang foto kelurahan sesuai data/templates/kelurahan_media_sources.csv (butuh Pillow)
 python data-pipeline/fetch_kelurahan_media.py

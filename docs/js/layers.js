@@ -22,10 +22,14 @@ export const LAPISAN = {
   hijau: { grup: 'Lingkungan', nama: 'Ruang hijau', ket: 'Bagian luas kelurahan yang berupa taman, hutan kota, atau pemakaman di OpenStreetMap.' },
   klaster: { grup: 'Pola', nama: 'Klaster wilayah', ket: 'K-Means dari nilai tanah, keragamannya, kepadatan, banjir, dan jarak stasiun. Batas antarklaster tidak tegas.' },
   lisa: { grup: 'Pola', nama: 'Pola spasial (LISA)', ket: 'Kelurahan yang nilainya mirip atau berbeda dari tetangganya.' },
+  kawasan: { grup: 'Pola', nama: 'Kawasan', ket: 'Kelurahan bersebelahan dengan ciri yang mirip, digabung jadi hamparan utuh. Nomor 1 punya NJOP tengah tertinggi.' },
+  lokal: { grup: 'Pola', nama: 'Faktor terkuat', ket: 'Faktor yang paling kuat hubungannya dengan NJOP di sekitar tiap kelurahan, menurut MGWR.' },
 };
 
 export const GRUP_LAPISAN = ['Nilai', 'Risiko', 'Akses', 'Lingkungan', 'Pola'];
-export const LAPISAN_KATEGORI = new Set(['klaster', 'lisa']);
+export const LAPISAN_KATEGORI = new Set(['klaster', 'lisa', 'kawasan', 'lokal']);
+
+export const FAKTOR_NAMA = { scbd: 'Jarak ke SCBD', padat: 'Kepadatan penduduk', tinggi: 'Ketinggian', stasiun: 'Jarak ke stasiun', tidak: 'Tidak ada yang jelas' };
 
 export const LISA_WARNA = LISA_COLORS;
 export const LISA_NAMA = {

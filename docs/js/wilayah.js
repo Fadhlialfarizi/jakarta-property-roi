@@ -4,8 +4,8 @@
  */
 
 import { iconSvg } from './icons.js';
-import { KLASTER_COLORS, totalBanjir } from './jakarta-map.js';
-import { LAPISAN, LAPISAN_KATEGORI, KOTA, LISA_NAMA, LISA_WARNA, median, persentil } from './layers.js';
+import { KAWASAN, KLASTER_COLORS, totalBanjir } from './jakarta-map.js';
+import { FAKTOR_NAMA, LAPISAN, LAPISAN_KATEGORI, KOTA, LISA_NAMA, LISA_WARNA, median, persentil } from './layers.js';
 import { kategoriLapisan } from './strip.js';
 import { efekProfilHtml } from './efek-tetangga.js';
 import { renderSparklineSvg, renderIhprChartSvg } from './charts.js';
@@ -156,8 +156,8 @@ function peringkat(c, lingkup, def) {
 }
 
 function daftarKategori(c, lingkup) {
-  const isKl = c.metric === 'klaster';
-  const ket = isKl ? LAPISAN.klaster.ket : `Pola ${c.spatialAnalysis?.basis === 'njop' ? 'NJOP' : 'harga'} dibanding kelurahan yang berbatasan.`;
+  const isKl = c.metric !== 'lisa';
+  const ket = isKl ? LAPISAN[c.metric].ket : `Pola ${c.spatialAnalysis?.basis === 'njop' ? 'NJOP' : 'harga'} dibanding kelurahan yang berbatasan.`;
   return `<section class="blok">
     <div class="utama"><span>${LAPISAN[c.metric].nama}</span></div>
     <p class="ket">${ket} Klik satu baris untuk menyorotnya di peta.</p>
@@ -331,6 +331,7 @@ export function renderProfil(host, c) {
     ${r.k === null && !lisa ? '' : lipat('pola', 'Pola wilayah', r.k !== null ? c.official.klaster.label[r.k] : '', `
       ${r.k !== null ? baris('Klaster', `<i class="titik" style="background:${KLASTER_COLORS[r.k]}"></i>${c.official.klaster.label[r.k]}`) : ''}
       ${lisa ? baris(`Dibanding tetangga (${lisa.basis === 'njop' ? 'NJOP' : 'harga'})`, `<i class="titik" style="background:${LISA_WARNA[lisa.klaster]}"></i>${LISA_NAMA[lisa.klaster]}`) + baris('Rata-rata tetangga', tanpaM2(lisa.lagHargaM2)) : ''}
+      ${item.lok ? baris('Kawasan', `${item.lok.kw + 1}. ${KAWASAN[item.lok.kw].nama}`) + baris('Faktor terkuat di sekitarnya', FAKTOR_NAMA[item.lok.fk]) : ''}
       ${sw ? baris('Jarak ke SCBD', `${fmtNum(sw.jarak_scbd_km, 1)} km`) : ''}
       <p class="ket">Klaster hanya ringkasan ciri wilayah, bukan penilaian layak beli.</p>`)}
     ${tetangga.length ? lipat('sekitar', 'Bandingkan dengan sekitar', `${tetangga.length} kelurahan`, `
