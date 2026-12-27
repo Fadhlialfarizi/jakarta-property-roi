@@ -52,6 +52,12 @@ Antarmuka menggunakan tema **"CITY LIGHT"**: gelap, tenang, cepat, peta jadi pus
 - **Klaster:** K-Means pada 5 ukuran terstandar (log NJOP median, log rasio kuartil NJOP, log kepadatan, log banjir, jarak stasiun) untuk 261 kelurahan daratan. Empat klaster dipilih karena paling jelas di antara yang stabil: silhouette `0,287`, kestabilan bootstrap `0,834`. Kesesuaian dengan Ward hanya `0,28`, jadi klaster adalah ringkasan, bukan batas tegas, dan tidak dipakai untuk menilai ROI.
 - **Moran's I log NJOP:** `0,647` (Queen, 999 permutasi, `p = 0,001`). LISA dengan 1.999 permutasi dan koreksi FDR 5%: 27 kelurahan tinggi-tinggi, 30 rendah-rendah, 204 tidak signifikan. NJOP ditetapkan per zona, jadi sebagian pola bisa berasal dari cara penetapannya.
 
+### Efek Tetangga (model spasial NJOP)
+- **Model:** Spatial Durbin (`spatial_models_jakarta.json`), maximum likelihood, 261 kelurahan daratan, tetangga Queen. Yang dimodelkan log NJOP median 2026 dengan 9 ciri wilayah dan ciri yang sama di sekitarnya. Kekuatan ikatan antartetangga `ρ = 0,585` (galat baku `0,065`).
+- **Kenapa Spatial Durbin:** uji rasio likelihood menolak SAR dan SEM (`p < 0,001`), AIC paling kecil (`174,8` lawan `264,7` di regresi biasa), dan R² pada blok wilayah yang tidak dilatih `0,68` lawan `0,58`. BIC lebih memilih SEM (`234,1` lawan `249,7`).
+- **Kepekaan matriks bobot:** `ρ` antara `0,53` dan `0,65` pada lima cara menentukan tetangga.
+- **Dua lapisan peta:** `Efek tetangga` (klik satu kelurahan untuk melihat riaknya ke sekitar) dan `Di luar perkiraan`. NJOP adalah nilai pajak yang ditetapkan per zona, jadi hasil ini bukan harga pasar dan bukan sebab akibat.
+
 ### Konfigurasi Pajak (`docs/config/tax.json`)
 - **BPHTB DKI Jakarta:** `5%`, NPOPTKP `Rp250 jt` (pertama) / `Rp0` (ke-2 dst.) / `Rp1 M` (waris) — *Perda DKI No. 1 Tahun 2024*.
 - **PBB-P2 DKI Jakarta:** `0,5%`, NJOPTKP `Rp60 jt`, NJKP hunian `40%` — *Perda DKI No. 1 Tahun 2024 & Pergub No. 17 Tahun 2024*.
@@ -71,8 +77,7 @@ Rscript data-pipeline/run_all.R
 Rscript -e "testthat::test_file('data-pipeline/tests/test_pipeline.R')"
 
 # 3. Uji mesin kalkulator ROI, KPR, pajak DKI, Monte Carlo & statistik spasial
-node --test tests/test_roi_engine.mjs
-node --test tests/test_spatial_stats.mjs
+node --test "tests/*.mjs"   # Node 21 ke atas
 
 # 4. (Opsional) Bangun ulang matriks bobot spasial, aksesibilitas transit, fasilitas publik, & demografi 6 kota
 python data-pipeline/build_spatial_weights.py
@@ -82,6 +87,9 @@ python data-pipeline/fetch_demographics.py
 
 # 4b. (Opsional) Gabungkan ulang NJOP, banjir, kepadatan, & klaster (butuh numpy dan scikit-learn)
 python data-pipeline/build_official_context.py
+
+# 4b-2. (Opsional) Hitung ulang model spasial NJOP, dari data yang sudah ada (butuh numpy dan scipy)
+python data-pipeline/build_spatial_models.py
 
 # 4c. (Opsional) Ambil ulang ketinggian, ruang hijau, toko, & tempat makan (pustaka standar, sekitar 10 menit)
 python data-pipeline/fetch_lingkungan.py

@@ -22,6 +22,9 @@ export const KLASTER_COLORS = ['#E69F2A', '#36B398', '#5B93EE', '#D96B52'];
 /** Metrik yang sebarannya miring: warna mengikuti log1p agar kelurahan bernilai kecil tetap terbedakan. */
 export const LOG_METRICS = new Set(['njop', 'padat', 'banjir', 'harga', 'harian', 'hijau']);
 
+/** Persen hasil model. Warna dibatasi di ±100% supaya beberapa kelurahan ekstrem tidak menggelapkan sisanya. */
+export const MODEL_METRICS = new Set(['tetangga', 'sisa']);
+
 export const LISA_COLORS = {
   HH: '#FFB547',
   HL: '#D98A33',
@@ -145,6 +148,8 @@ export function getMetricValue(item, lisaItem, metricKey, transitItem = null, am
   if (metricKey === 'amenities') return amenityItem?.s ?? null;
   if (!item) return null;
   if (metricKey === 'njop') return item.resmi?.nj[2] ?? null;
+  if (metricKey === 'tetangga') return item.mdl?.tg ?? null;
+  if (metricKey === 'sisa') return item.mdl?.ss ?? null;
   if (metricKey === 'banjir') return item.resmi ? totalBanjir(item.resmi) : null;
   if (metricKey === 'padat') return item.resmi?.pd ?? null;
   if (metricKey === 'klaster') return item.resmi?.k ?? null;
@@ -362,6 +367,7 @@ export function createCityLightMap({
   let hoveredKota = null;
   let activeKota = null;
   let filterMatchSet = null;
+  let riak = null; // Map kode -> { persen, lapis } saat lapisan efek tetangga punya kelurahan terpilih
   let stationFocus = null;
 
   function effectiveContextMode() {
@@ -419,9 +425,10 @@ export function createCityLightMap({
       if (n < 0) negVals.push(n);
       else posVals.push(n);
     }
+    const batas = MODEL_METRICS.has(currentMetric) ? 100 : Infinity;
     return {
       minPos: posVals.length ? Math.min(...posVals) : 0,
-      maxPos: posVals.length ? Math.max(...posVals) : 0,
+      maxPos: posVals.length ? Math.min(batas, Math.max(...posVals)) : 0,
       minNeg: negVals.length ? Math.min(...negVals) : 0,
       hasNeg: negVals.length > 0,
       hasData: posVals.length > 0 || negVals.length > 0,
@@ -453,6 +460,20 @@ export function createCityLightMap({
     );
     minScale = scopeFit * 0.9;
     maxScale = scopeFit * 16;
+  }
+
+  /** Warna riak memakai skala log, karena dampaknya mengecil cepat di tiap lapis tetangga. */
+  function warnaRiak(kode) {
+    const r = riak.get(kode);
+    if (!r) return null;
+    const maks = Math.max(...[...riak.values()].map((x) => x.persen));
+    const t = Math.log(r.persen / 0.02) / Math.log(maks / 0.02);
+    return LAMP_RAMP[Math.min(LAMP_RAMP.length - 1, Math.floor(t * LAMP_RAMP.length))];
+  }
+
+  function bboxPilihan(it) {
+    if (!riak) return it.bbox;
+    return unionBbox([it, ...[...riak].filter(([, r]) => r.lapis <= 2).map(([k]) => kelByKode.get(k))]);
   }
 
   function clampCamera(target) {
@@ -552,11 +573,14 @@ export function createCityLightMap({
       if (b[2] < vMinX || b[0] > vMaxX || b[3] < vMinY || b[1] > vMaxY) continue;
       const m = metricByKode.get(it.kode);
       const val = getMetricValue(m, lisaByKode[it.kode], currentMetric, transitKelMap[it.kode], amenityKelMap[it.kode]);
-      const fill = colorForValue(val, currentScale, currentMetric);
+      const fill = riak ? warnaRiak(it.kode) : colorForValue(val, currentScale, currentMetric);
       const isFiltered = Boolean(!hasSelection && filterMatchSet && currentScope === 'mainland');
       const inFilter = isFiltered ? filterMatchSet.has(it.kode) : true;
 
-      if (hasSelection) {
+      if (hasSelection && riak) {
+        baseCtx.globalAlpha = 1;
+        baseCtx.fillStyle = fill || '#0F172B';
+      } else if (hasSelection) {
         if (!fill) {
           baseCtx.globalAlpha = neighborSet.has(it.kode) ? 0.86 : 0.62;
           baseCtx.fillStyle = '#111B33';
@@ -686,7 +710,7 @@ export function createCityLightMap({
       const isCool = COOL_METRICS.has(currentMetric);
 
       baseCtx.globalAlpha = 1;
-      baseCtx.fillStyle = fill || '#1A2640';
+      baseCtx.fillStyle = riak ? '#EFF3FA' : fill || '#1A2640';
       baseCtx.fill(sel.path);
 
       baseCtx.strokeStyle = isCool ? 'rgba(92, 200, 215, 0.34)' : 'rgba(255, 181, 71, 0.32)';
@@ -1031,6 +1055,7 @@ export function createCityLightMap({
       const lisaByKode = currentAnalysis?.lisaByKode || {};
       const val = getMetricValue(m, lisaByKode[hit.kode], currentMetric, transitKelMap[hit.kode], amenityKelMap[hit.kode]);
       onHover?.(m, sx, sy, formatValue ? formatValue(val, currentMetric) : String(val ?? 'Belum tersedia'), {
+        riak: riak ? riak.get(hit.kode)?.persen ?? 0 : null,
         transit: transitKelMap[hit.kode] || null,
         amenity: amenityKelMap[hit.kode] || null,
       });
@@ -1200,7 +1225,7 @@ export function createCityLightMap({
     if (animate && !reduceMotion) {
       clickPulse = { wx: it.cx, wy: it.cy, t0: performance.now(), dur: 480 };
     }
-    const target = fitTargetForBbox(it.bbox, 0.44);
+    const target = fitTargetForBbox(bboxPilihan(it), riak ? 0.86 : 0.44);
     animateCamera(target, animate ? 720 : 0);
   }
 
@@ -1327,7 +1352,7 @@ export function createCityLightMap({
     const prevSelected = selectedKode;
     resize();
     if (prevSelected && kelByKode.has(prevSelected)) {
-      cam = clampCamera(fitTargetForBbox(kelByKode.get(prevSelected).bbox, 0.44));
+      cam = clampCamera(fitTargetForBbox(bboxPilihan(kelByKode.get(prevSelected)), riak ? 0.86 : 0.44));
     } else {
       cam = clampCamera(fitTargetForBbox(activeBbox(), currentScope === 'kep_seribu' ? 0.88 : 0.94));
     }
@@ -1375,6 +1400,14 @@ export function createCityLightMap({
       markBaseDirty();
       scheduleDraw();
       return currentScale;
+    },
+    /** Riak hanya digambar bersama kelurahan terpilih. Panggil sebelum selectKelurahan. */
+    setRiak(next) {
+      if (!riak && !next) return;
+      riak = next;
+      if (riak && selectedKode) animateCamera(fitTargetForBbox(bboxPilihan(kelByKode.get(selectedKode)), 0.86), 480);
+      markBaseDirty();
+      scheduleDraw();
     },
     setShowContext,
     getShowContext: () => effectiveContextMode() !== 'off',

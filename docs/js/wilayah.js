@@ -7,6 +7,7 @@ import { iconSvg } from './icons.js';
 import { KLASTER_COLORS, totalBanjir } from './jakarta-map.js';
 import { LAPISAN, LAPISAN_KATEGORI, KOTA, LISA_NAMA, LISA_WARNA, median, persentil } from './layers.js';
 import { kategoriLapisan } from './strip.js';
+import { efekProfilHtml } from './efek-tetangga.js';
 import { renderSparklineSvg, renderIhprChartSvg } from './charts.js';
 import { fmtInt, fmtNum, fmtPct, fmtRpM2, formatMetricValue } from './ui.js';
 
@@ -284,6 +285,10 @@ export function renderProfil(host, c) {
   const medLing = (f) => median(c.semuaDaratan.map((k) => f(k)).filter((v) => v !== null && v !== undefined));
   const tetangga = (sw?.tetangga || []).slice(0, 6).map(([kode]) => c.allKelMap.get(kode)).filter(Boolean);
 
+  // Saat lapisan efek tetangga aktif, bagian ini naik ke atas dan langsung terbuka
+  if (c.riakAktif) terbuka.add('efek');
+  const efek = item.mdl ? lipat('efek', 'Efek tetangga', `${fmtPct(item.mdl.tg, 0, true)} dari sekitar`, efekProfilHtml(item, c.riak, c.allKelMap, c.riakAktif)) : '';
+
   host.innerHTML = `
     ${fotoHtml(c.foto, item.nama_kel, true)}
     <header class="judul judul-tutup">
@@ -318,7 +323,9 @@ export function renderProfil(host, c) {
       ${fakta('Penduduk per km²', fmtInt(r.pd), r.pk ? '2019, luas dihitung ulang' : 'tahun 2019')}
     </section>
 
+    ${c.riakAktif ? efek : ''}
     ${lipat('nilai', 'Rincian nilai tanah', `${jt(r.nj[1])}–${jt(r.nj[3])} jt`, nilaiTanahHtml(item, medNjop))}
+    ${c.riakAktif ? '' : efek}
     ${lipat('banjir', 'Banjir per bulan', nBanjir ? `${fmtInt(nBanjir)} kejadian` : 'Tanpa catatan', banjirHtml(r, c.official.metadata.bulan_banjir))}
     ${laut ? '' : lipat('akses', 'Akses dan fasilitas', tr?.st ? `${tr.st}, ${fmtNum(tr.d, 1)} km` : '', aksesHtml(tr, am, ling))}
     ${r.k === null && !lisa ? '' : lipat('pola', 'Pola wilayah', r.k !== null ? c.official.klaster.label[r.k] : '', `
@@ -339,6 +346,7 @@ export function renderProfil(host, c) {
     renderSparklineSvg(host.querySelector('#kel-spark'), item.trend_harga_m2_jt, { labels: ['T−7', 'Kini'], color: '#FFB547', height: 48, suffix: ' jt' });
   }
   host.querySelector('[data-aksi="tutup"]').addEventListener('click', c.onTutup);
+  host.querySelector('[data-aksi="riak"]')?.addEventListener('click', c.onRiak);
   host.querySelector('[data-aksi="hitung"]').addEventListener('click', () => c.onHitung(item));
   for (const b of host.querySelectorAll('[data-pick-kel]')) b.addEventListener('click', () => c.onPilih(b.dataset.pickKel));
 }
