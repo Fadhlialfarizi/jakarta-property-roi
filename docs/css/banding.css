@@ -1,0 +1,45 @@
+/* Dialog perbandingan dua kelurahan */
+
+.banding { width: min(820px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius-panel); background: var(--bg-1); color: var(--text-1); box-shadow: var(--shadow-float); }
+.banding::backdrop { background: rgba(2, 5, 12, 0.7); }
+.banding-isi { display: flex; flex-direction: column; gap: 16px; padding: 20px 24px 24px; }
+.banding-kepala { display: flex; align-items: center; justify-content: space-between; }
+.banding-kepala h2 { font-size: var(--fs-20); font-weight: 600; letter-spacing: -0.01em; }
+.banding-pilih { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.banding-sisi { display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-12); color: var(--text-2); }
+.banding-sisi input { width: 100%; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-ctrl); background: var(--bg-0); color: var(--text-1); font-size: var(--fs-16); font-weight: 600; }
+.banding-sisi.is-a input { border-bottom: 2px solid var(--lamp); }
+.banding-sisi.is-b input { border-bottom: 2px solid var(--cyan); }
+.banding-sisi input[aria-invalid] { border-color: var(--error); }
+.banding-galat { margin-top: -8px; font-size: var(--fs-13); color: var(--error); }
+.banding-hasil { display: flex; flex-direction: column; gap: 14px; }
+.banding-ringkas { max-width: 72ch; font-size: var(--fs-14); line-height: 1.6; }
+
+.banding-tabel { width: 100%; border-collapse: collapse; }
+.banding-tabel td, .banding-tabel th { width: 37%; padding: 9px 0; border-top: 1px solid var(--line); vertical-align: middle; }
+.banding-tabel th { width: 26%; padding-inline: 14px; font-size: var(--fs-13); font-weight: 400; text-align: center; color: var(--text-2); }
+.banding-tabel strong { display: block; font-size: var(--fs-14); font-weight: 500; font-variant-numeric: tabular-nums; }
+.banding-tabel .is-a { text-align: right; }
+.banding-tabel .is-unggul strong { font-weight: 700; }
+.banding-tabel .is-a.is-unggul strong { color: var(--lamp); }
+.banding-tabel .is-b.is-unggul strong { color: var(--cyan); }
+.banding-jalur { display: flex; height: 6px; margin-top: 5px; border-radius: 3px; overflow: hidden; background: var(--bg-3); }
+.banding-jalur.is-a { justify-content: flex-end; }
+.banding-jalur i { border-radius: 3px; background: var(--lamp); }
+.banding-jalur.is-b i { background: var(--cyan); }
+.banding-aksi { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.banding-aksi > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.banding-aksi > div:first-child { justify-content: flex-end; }
+
+.aksi-bawah { display: flex; gap: 8px; }
+.aksi-bawah .btn-ghost { height: 44px; color: var(--text-1); border-color: var(--line-strong); }
+.aksi-bawah .btn-full { flex: 1; width: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 640px) {
+  .banding { width: 100vw; max-width: none; max-height: 92dvh; margin: auto 0 0; border-width: 1px 0 0; border-radius: 18px 18px 0 0; }
+  .banding-isi { padding: 16px 16px 24px; }
+  .banding-pilih, .banding-aksi { gap: 12px; }
+  .banding-tabel th { width: 30%; padding-inline: 8px; font-size: var(--fs-12); }
+  .banding-tabel td { width: 35%; }
+  .banding-aksi .btn { flex: 1 1 100%; min-height: 44px; height: auto; white-space: normal; }
+}

@@ -16,6 +16,7 @@ Antarmuka menggunakan tema **"CITY LIGHT"**: gelap, tenang, cepat, peta jadi pus
 
 - **Peta (`docs/js/jakarta-map.js`)**: 267 poligon kelurahan digambar langsung di kanvas, tanpa tile. Satu tombol membuka **14 lapisan** dalam lima kelompok: Nilai (NJOP 2026, serta harga, yield, pertumbuhan, dan ROI setelah sampel dimuat), Risiko (banjir, ketinggian), Akses (transit, fasilitas, belanja dan makan), Lingkungan (kepadatan, ruang hijau), dan Pola (klaster, LISA). Jalur rel dan jalan utama dari OpenStreetMap bisa ditampilkan. Ada pencarian cepat (`/`), radius stasiun `1 / 1,5 / 2 km`, Kep. Seribu, dan tautan langsung `#tab=...&metric=...&kel=...`. Daftar lapisan ada di `docs/js/layers.js`.
 - **Panel wilayah (`docs/js/wilayah.js`)**: ringkasan Jakarta atau satu kota berisi peringkat menurut lapisan aktif, saringan lokasi, dan angka pasar BI/LPS. Saat kelurahan dipilih: **foto asli wilayahnya**, NJOP, tiga cincin skor, empat fakta singkat, lalu rincian yang bisa dibuka (nilai tanah, banjir per bulan, akses, pola wilayah, kelurahan sekitar).
+- **Bandingkan dua kelurahan (`docs/js/banding.js`)**: tombol di profil kelurahan membuka sembilan ukuran berdampingan, lengkap dengan posisi tiap kelurahan di antara 261 kelurahan daratan.
 - **Tiga grafik di bawah peta (`docs/js/strip.js`)**: sebaran nilai, perbandingan lima kota, dan hubungan dengan nilai tanah (korelasi Spearman). Mengikuti lapisan aktif, bisa diklik untuk menyorot atau mendekatkan peta.
 - **Halaman Kalkulator**: isian di kiri, hasil di kanan. KPR *fixed* lalu *floating*, pajak dari `docs/config/tax.json`, histogram Monte Carlo 2.000 iterasi, perbandingan dengan deposito, SBN, emas, dan IHSG, target supaya setara deposito, harga dibanding NJOP, beli atau sewa, rincian biaya, simpan skenario A, salin ringkasan, dan unduh CSV.
 - **Halaman Data**: tiga bagian. `Analisis` (Moran's I, LISA, klaster K-Means, penduduk, 18 kota BI SHPR), `Sampel harga` (impor CSV lokal tanpa mengunggah ke server, keandalan sampel), dan `Sumber` (semua sumber, tanggal ambil, dan batasannya).
@@ -71,8 +72,7 @@ Rscript data-pipeline/run_all.R
 Rscript -e "testthat::test_file('data-pipeline/tests/test_pipeline.R')"
 
 # 3. Uji mesin kalkulator ROI, KPR, pajak DKI, Monte Carlo & statistik spasial
-node --test tests/test_roi_engine.mjs
-node --test tests/test_spatial_stats.mjs
+node --test "tests/*.mjs"   # Node 21 ke atas
 
 # 4. (Opsional) Bangun ulang matriks bobot spasial, aksesibilitas transit, fasilitas publik, & demografi 6 kota
 python data-pipeline/build_spatial_weights.py

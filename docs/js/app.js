@@ -11,6 +11,7 @@ import { LAPISAN, GRUP_LAPISAN, LISA_NAMA, pembacaNilai } from './layers.js';
 import { renderStrip } from './strip.js';
 import { renderRingkasan, renderProfil } from './wilayah.js';
 import { calculatePropertyRoi, compareAlternativeAssets, checkAssumptionWarnings, solveDecisionTargets, compareBuyVsRent, evaluateInvestmentMetrics } from './roi-engine.js';
+import { bukaBanding } from './banding.js';
 import { runMonteCarloSimulation } from './monte-carlo.js';
 import { analyzeSpatialPricing, analyzeSpatialNjop, parseUserListingCsv, buildBlankListingCsvTemplate } from './spatial-stats.js';
 import { renderMonteCarloSvg, renderAssetCompareSvg, renderBuyVsRentSvg } from './charts.js';
@@ -386,6 +387,15 @@ function refreshWilayahPanel() {
       onPilih: pilih,
       onTutup: () => selectKelurahan(null, true),
       onHitung: hitungDiSini,
+      onBanding: (k) => bukaBanding({
+        kelurahan: daratan,
+        trMap,
+        amMap,
+        swMap: state.spatialWeights.kelurahan,
+        awal: k.kode_kel,
+        onHitung: hitungDiSini,
+        onBuka: pilih,
+      }),
     });
   } else {
     const aktif = isScreenerActive();
