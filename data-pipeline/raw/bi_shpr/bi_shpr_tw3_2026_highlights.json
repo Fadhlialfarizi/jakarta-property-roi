@@ -1,0 +1,93 @@
+{
+  "periode_laporan": "Triwulan III 2026",
+  "sumber": "Bank Indonesia — Laporan Survei Harga Properti Residensial (SHPR) Triwulan III 2026 (PDF resmi 6 halaman)",
+  "url": "https://www.bi.go.id/id/publikasi/laporan/Documents/SHPR_Tw_III_2026.pdf",
+  "tanggal_akses": "2026-12-27",
+  "tahun_dasar": "2018=100",
+  "ihpr_nasional": {
+    "indeks": 111.02,
+    "indeks_sebelumnya": 110.89,
+    "yoy_pct": 0.58,
+    "yoy_sebelumnya_pct": 0.69,
+    "qtq_pct": 0.11,
+    "qtq_sebelumnya_pct": 0.26,
+    "per_tipe": {
+      "kecil": {
+        "indeks": 114.14,
+        "yoy_pct": 0.55,
+        "qtq_pct": 0.23
+      },
+      "menengah": {
+        "indeks": 114.15,
+        "yoy_pct": 0.63,
+        "qtq_pct": 0.13
+      },
+      "besar": {
+        "indeks": 108.5,
+        "yoy_pct": 0.57,
+        "qtq_pct": 0.08
+      }
+    }
+  },
+  "penjualan_primer": {
+    "yoy_pct": -8.43,
+    "yoy_sebelumnya_pct": -2.36,
+    "qtq_pct": -11.1,
+    "qtq_sebelumnya_pct": 9.39,
+    "per_tipe_yoy_pct": {
+      "kecil": -4.95,
+      "menengah": -15.42,
+      "besar": -10.78
+    },
+    "per_tipe_qtq_pct": {
+      "kecil": -7.67,
+      "menengah": -4.55,
+      "besar": -31.75
+    }
+  },
+  "pembiayaan_pengembang_pct": {
+    "dana_internal": 73.94,
+    "pinjaman_bank": 17.98,
+    "konsumen": 8.08
+  },
+  "skema_pembelian_konsumen_pct": {
+    "kpr": 70.68,
+    "tunai_bertahap": 20.96,
+    "tunai": 8.37
+  },
+  "kpr_perbankan": {
+    "suku_bunga_kpr_pct": 7.47,
+    "suku_bunga_kpr_sebelumnya_pct": 7.44,
+    "suku_bunga_kpr_setahun_lalu_pct": 7.45,
+    "pertumbuhan_kpr_yoy_pct": 4.8,
+    "pertumbuhan_kpr_qtq_pct": 1.4,
+    "sumber_sekunder": "Laporan Bank Umum Terintegrasi (Grafik 9 & 12 SHPR TW III 2026)"
+  },
+  "faktor_penghambat_penjualan_pct": [
+    {
+      "faktor": "Kenaikan harga bahan bangunan",
+      "pangsa_pct": 26.24
+    },
+    {
+      "faktor": "Masalah perizinan/birokrasi",
+      "pangsa_pct": 17.17
+    },
+    {
+      "faktor": "Suku bunga KPR",
+      "pangsa_pct": 15.71
+    },
+    {
+      "faktor": "Perpajakan",
+      "pangsa_pct": 10.54
+    },
+    {
+      "faktor": "Proporsi uang muka KPR tinggi",
+      "pangsa_pct": 10.05
+    },
+    {
+      "faktor": "Lainnya",
+      "pangsa_pct": 20.29
+    }
+  ],
+  "catatan_metodologi": "Survei dilakukan face-to-face terhadap sampel pengembang (developer) di 18 kota. Hanya mencerminkan harga pasar PRIMER (rumah baru dari pengembang), bukan pasar sekunder. Wilayah Jakarta digabung dalam agregat Jabodebek-Banten (tidak dipecah per kota administrasi atau kecamatan)."
+}

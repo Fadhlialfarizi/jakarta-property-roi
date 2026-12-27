@@ -1,55 +1,55 @@
 {
   "metadata": {
-    "sumber": "Bank Indonesia — Laporan Survei Harga Properti Residensial (SHPR) Triwulan II 2026",
-    "url": "https://www.bi.go.id/id/publikasi/laporan/Pages/Survei-Harga-Properti-Residensial-di-Pasar-Primer-Triwulan-II-2026.aspx",
+    "sumber": "Bank Indonesia — Laporan Survei Harga Properti Residensial (SHPR) Triwulan III 2026",
+    "url": "https://www.bi.go.id/id/publikasi/laporan/Documents/SHPR_Tw_III_2026.pdf",
     "lisensi": "Publikasi Resmi Bank Indonesia (penggunaan informasi dengan atribusi)",
-    "tanggal_pengambilan": "2026-12-25",
-    "periode": "2021-Q1 – 2026-Q2 (Nasional); 2022-Q1 – 2026-Q2 (Jabodebek-Banten)",
+    "tanggal_pengambilan": "2026-12-27",
+    "periode": "2021-Q1 – 2026-Q3 (Nasional); 2022-Q1 – 2026-Q3 (Jabodebek-Banten)",
     "cakupan_wilayah": "Nasional (18 kota sampel) & agregat Jabodebek-Banten (DKI Jakarta tidak dipisahkan per kota administrasi atau kecamatan)",
     "keterbatasan": "Indeks SHPR hanya mencakup harga jual properti residensial di PASAR PRIMER (rumah baru dari pengembang/developer), bukan harga transaksi pasar sekunder atau sewa. Data tahun dasar 2018=100; survei dilakukan face-to-face terhadap pengembang.",
     "validasi_silang_tabel2_tabel3_max_diff_pp": 0.012
   },
-  "status_lampiran": "lengkap_pdf_tw2_2026",
-  "periode_terbaru": "2026-Q2",
-  "label_periode_terbaru": "Triwulan II 2026",
+  "status_lampiran": "lengkap_pdf_tw3_2026",
+  "periode_terbaru": "2026-Q3",
+  "label_periode_terbaru": "Triwulan III 2026",
   "tahun_dasar": "2018=100",
   "ringkasan_eksekutif": {
-    "ihpr_jabodebek_tw2_2026": 110.49,
-    "ihpr_jabodebek_yoy_pct": 0.7,
-    "ihpr_jabodebek_qtq_pct": 0.23,
-    "ihpr_jabodebek_yoy_tw1_pct": 0.78,
-    "ihpr_jabodebek_qtq_tw1_pct": 0.04,
-    "peringkat_jabodebek_18kota": 11,
-    "ihpr_nasional_tw2_2026": 110.89,
-    "ihpr_nasional_yoy_pct": 0.69,
-    "ihpr_nasional_qtq_pct": 0.26,
-    "penjualan_primer_yoy_pct": -2.36,
-    "penjualan_primer_qtq_pct": 9.39,
-    "suku_bunga_kpr_bi_pct": 7.44,
-    "suku_bunga_kpr_tw1_pct": 7.42,
-    "pangsa_kpr_pct": 70.05,
-    "pertumbuhan_kpr_yoy_pct": 4.7
+    "ihpr_jabodebek_indeks": 110.59,
+    "ihpr_jabodebek_yoy_pct": 0.49,
+    "ihpr_jabodebek_qtq_pct": 0.08,
+    "ihpr_jabodebek_yoy_sebelumnya_pct": 0.7,
+    "ihpr_jabodebek_qtq_sebelumnya_pct": 0.23,
+    "peringkat_jabodebek_18kota": 13,
+    "ihpr_nasional_indeks": 111.02,
+    "ihpr_nasional_yoy_pct": 0.58,
+    "ihpr_nasional_qtq_pct": 0.11,
+    "penjualan_primer_yoy_pct": -8.43,
+    "penjualan_primer_qtq_pct": -11.1,
+    "suku_bunga_kpr_bi_pct": 7.47,
+    "suku_bunga_kpr_sebelumnya_pct": 7.44,
+    "pangsa_kpr_pct": 70.68,
+    "pertumbuhan_kpr_yoy_pct": 4.8
   },
   "statistik_historis": {
     "jabodebek_banten_2022_2026": {
-      "cagr_total_pct": 1.34,
-      "cagr_kecil_pct": 1.35,
-      "cagr_menengah_pct": 1.86,
-      "cagr_besar_pct": 1.14,
-      "yoy_rata_rata_pct": 1.37,
-      "yoy_sd_pct": 0.48,
-      "yoy_min_pct": 0.7,
+      "cagr_total_pct": 1.29,
+      "cagr_kecil_pct": 1.31,
+      "cagr_menengah_pct": 1.78,
+      "cagr_besar_pct": 1.09,
+      "yoy_rata_rata_pct": 1.31,
+      "yoy_sd_pct": 0.52,
+      "yoy_min_pct": 0.49,
       "yoy_max_pct": 2.24,
-      "jumlah_triwulan_indeks": 18,
-      "jumlah_triwulan_yoy": 14
+      "jumlah_triwulan_indeks": 19,
+      "jumlah_triwulan_yoy": 15
     },
     "nasional_2021_2026": {
-      "cagr_total_pct": 1.37,
-      "yoy_rata_rata_pct": 1.45,
-      "yoy_sd_pct": 0.49,
-      "yoy_min_pct": 0.61,
+      "cagr_total_pct": 1.33,
+      "yoy_rata_rata_pct": 1.4,
+      "yoy_sd_pct": 0.51,
+      "yoy_min_pct": 0.6,
       "yoy_max_pct": 2.01,
-      "jumlah_triwulan_indeks": 22
+      "jumlah_triwulan_indeks": 23
     }
   },
   "seri_nasional": [
@@ -250,6 +250,15 @@
       "total": 110.89,
       "total_qtq_pct": 0.26,
       "total_yoy_pct": 0.69
+    },
+    {
+      "periode": "2026-Q3",
+      "kecil": 114.14,
+      "menengah": 114.15,
+      "besar": 108.5,
+      "total": 111.02,
+      "total_qtq_pct": 0.12,
+      "total_yoy_pct": 0.6
     }
   ],
   "seri_jabodebek_banten": [
@@ -468,248 +477,260 @@
       "kecil_yoy_pct": 0.33,
       "menengah_yoy_pct": 1,
       "besar_yoy_pct": 0.65
+    },
+    {
+      "periode": "2026-Q3",
+      "kecil_idx": 112.97,
+      "menengah_idx": 116.03,
+      "besar_idx": 108.04,
+      "total_idx": 110.59,
+      "total_qtq_pct": 0.08,
+      "total_yoy_pct": 0.49,
+      "kecil_yoy_pct": 0.37,
+      "menengah_yoy_pct": 0.66,
+      "besar_yoy_pct": 0.45
     }
   ],
   "peringkat_18_kota": [
     {
       "no": 17,
       "kota": "Pekanbaru",
-      "total_idx_2026q2": 119.62,
-      "qtq_pct": 3.26,
-      "yoy_pct": 3.23,
+      "total_idx_2026q3": 120.09,
+      "qtq_pct": 0.39,
+      "yoy_pct": 3.64,
       "kecil_yoy_pct": 0,
-      "menengah_yoy_pct": 4.88,
-      "besar_yoy_pct": 0.21
+      "menengah_yoy_pct": 5.1,
+      "besar_yoy_pct": 1.24
     },
     {
       "no": 14,
       "kota": "Batam",
-      "total_idx_2026q2": 112.34,
-      "qtq_pct": 0.48,
-      "yoy_pct": 2.63,
-      "kecil_yoy_pct": 6.1,
-      "menengah_yoy_pct": 0.73,
-      "besar_yoy_pct": 2.72
-    },
-    {
-      "no": 13,
-      "kota": "Pontianak",
-      "total_idx_2026q2": 120.74,
-      "qtq_pct": 0.65,
-      "yoy_pct": 2.35,
-      "kecil_yoy_pct": 6.51,
-      "menengah_yoy_pct": 0.59,
-      "besar_yoy_pct": -0.18
+      "total_idx_2026q3": 112.74,
+      "qtq_pct": 0.35,
+      "yoy_pct": 1.96,
+      "kecil_yoy_pct": 5.2,
+      "menengah_yoy_pct": 0.76,
+      "besar_yoy_pct": 1.58
     },
     {
       "no": 9,
       "kota": "Medan",
-      "total_idx_2026q2": 117.54,
-      "qtq_pct": 0.26,
-      "yoy_pct": 1.5,
+      "total_idx_2026q3": 117.91,
+      "qtq_pct": 0.32,
+      "yoy_pct": 1.57,
       "kecil_yoy_pct": 0,
-      "menengah_yoy_pct": 1.22,
-      "besar_yoy_pct": 1.92
+      "menengah_yoy_pct": 0.85,
+      "besar_yoy_pct": 2.18
     },
     {
       "no": 3,
       "kota": "Banjarmasin",
-      "total_idx_2026q2": 111.29,
-      "qtq_pct": 1.28,
-      "yoy_pct": 1.29,
-      "kecil_yoy_pct": 0.36,
-      "menengah_yoy_pct": 1.63,
-      "besar_yoy_pct": 2.55
+      "total_idx_2026q3": 111.38,
+      "qtq_pct": 0.07,
+      "yoy_pct": 1.54,
+      "kecil_yoy_pct": 0.62,
+      "menengah_yoy_pct": 1.88,
+      "besar_yoy_pct": 2.73
+    },
+    {
+      "no": 13,
+      "kota": "Pontianak",
+      "total_idx_2026q3": 121.97,
+      "qtq_pct": 1.01,
+      "yoy_pct": 1.49,
+      "kecil_yoy_pct": 2.58,
+      "menengah_yoy_pct": -1.49,
+      "besar_yoy_pct": 2.87
     },
     {
       "no": 15,
       "kota": "Balikpapan",
-      "total_idx_2026q2": 107.58,
-      "qtq_pct": -0.08,
-      "yoy_pct": 1.19,
+      "total_idx_2026q3": 107.65,
+      "qtq_pct": 0.07,
+      "yoy_pct": 1.2,
       "kecil_yoy_pct": 1.71,
       "menengah_yoy_pct": 0.46,
-      "besar_yoy_pct": 2.02
+      "besar_yoy_pct": 2.07
     },
     {
       "no": 1,
       "kota": "Bandung",
-      "total_idx_2026q2": 111.1,
-      "qtq_pct": 0.7,
-      "yoy_pct": 1.05,
+      "total_idx_2026q3": 111.28,
+      "qtq_pct": 0.17,
+      "yoy_pct": 0.96,
       "kecil_yoy_pct": 0.95,
-      "menengah_yoy_pct": 0.52,
-      "besar_yoy_pct": 1.43
-    },
-    {
-      "no": 4,
-      "kota": "Denpasar",
-      "total_idx_2026q2": 106.04,
-      "qtq_pct": 0.36,
-      "yoy_pct": 1.02,
-      "kecil_yoy_pct": 0.97,
-      "menengah_yoy_pct": 1.52,
-      "besar_yoy_pct": 0.82
-    },
-    {
-      "no": 7,
-      "kota": "Yogyakarta",
-      "total_idx_2026q2": 114.45,
-      "qtq_pct": 0.05,
-      "yoy_pct": 0.77,
-      "kecil_yoy_pct": 0.44,
-      "menengah_yoy_pct": 2.71,
-      "besar_yoy_pct": -0.69
-    },
-    {
-      "no": 6,
-      "kota": "Semarang",
-      "total_idx_2026q2": 106.29,
-      "qtq_pct": 0.08,
-      "yoy_pct": 0.76,
-      "kecil_yoy_pct": 0.33,
-      "menengah_yoy_pct": 0.65,
-      "besar_yoy_pct": 0.95
-    },
-    {
-      "no": 16,
-      "kota": "Jabodebek-Banten",
-      "total_idx_2026q2": 110.49,
-      "qtq_pct": 0.23,
-      "yoy_pct": 0.7,
-      "kecil_yoy_pct": 0.33,
-      "menengah_yoy_pct": 1,
-      "besar_yoy_pct": 0.65
-    },
-    {
-      "no": 8,
-      "kota": "Padang",
-      "total_idx_2026q2": 109.55,
-      "qtq_pct": -0.25,
-      "yoy_pct": 0.63,
-      "kecil_yoy_pct": 2.21,
-      "menengah_yoy_pct": 0.79,
-      "besar_yoy_pct": -0.99
-    },
-    {
-      "no": 10,
-      "kota": "Makassar",
-      "total_idx_2026q2": 110.93,
-      "qtq_pct": 0.32,
-      "yoy_pct": 0.55,
-      "kecil_yoy_pct": 0.1,
-      "menengah_yoy_pct": 0.65,
-      "besar_yoy_pct": 0.77
-    },
-    {
-      "no": 5,
-      "kota": "Palembang",
-      "total_idx_2026q2": 108.62,
-      "qtq_pct": 0.01,
-      "yoy_pct": 0.19,
-      "kecil_yoy_pct": 0.26,
-      "menengah_yoy_pct": 0.2,
-      "besar_yoy_pct": 0.12
-    },
-    {
-      "no": 11,
-      "kota": "Manado",
-      "total_idx_2026q2": 113.18,
-      "qtq_pct": 0.36,
-      "yoy_pct": 0.17,
-      "kecil_yoy_pct": 0.22,
-      "menengah_yoy_pct": 0.1,
-      "besar_yoy_pct": 0.22
+      "menengah_yoy_pct": 0.82,
+      "besar_yoy_pct": 1.06
     },
     {
       "no": 18,
       "kota": "Samarinda",
-      "total_idx_2026q2": 109.12,
-      "qtq_pct": 0,
-      "yoy_pct": 0.12,
-      "kecil_yoy_pct": 0.18,
+      "total_idx_2026q3": 109.85,
+      "qtq_pct": 0.67,
+      "yoy_pct": 0.79,
+      "kecil_yoy_pct": 2.84,
       "menengah_yoy_pct": 0.26,
       "besar_yoy_pct": 0
     },
     {
-      "no": 2,
-      "kota": "Bandar Lampung",
-      "total_idx_2026q2": 105.48,
-      "qtq_pct": 0,
-      "yoy_pct": 0,
-      "kecil_yoy_pct": 0,
-      "menengah_yoy_pct": 0,
-      "besar_yoy_pct": 0
+      "no": 4,
+      "kota": "Denpasar",
+      "total_idx_2026q3": 106.48,
+      "qtq_pct": 0.41,
+      "yoy_pct": 0.78,
+      "kecil_yoy_pct": 0.98,
+      "menengah_yoy_pct": 0.7,
+      "besar_yoy_pct": 0.73
+    },
+    {
+      "no": 8,
+      "kota": "Padang",
+      "total_idx_2026q3": 109.51,
+      "qtq_pct": -0.03,
+      "yoy_pct": 0.75,
+      "kecil_yoy_pct": 0.3,
+      "menengah_yoy_pct": 1.46,
+      "besar_yoy_pct": 0.26
+    },
+    {
+      "no": 6,
+      "kota": "Semarang",
+      "total_idx_2026q3": 106.47,
+      "qtq_pct": 0.16,
+      "yoy_pct": 0.64,
+      "kecil_yoy_pct": 0.33,
+      "menengah_yoy_pct": 0.51,
+      "besar_yoy_pct": 0.8
+    },
+    {
+      "no": 10,
+      "kota": "Makassar",
+      "total_idx_2026q3": 111.05,
+      "qtq_pct": 0.11,
+      "yoy_pct": 0.53,
+      "kecil_yoy_pct": 0.16,
+      "menengah_yoy_pct": 0.51,
+      "besar_yoy_pct": 0.88
+    },
+    {
+      "no": 16,
+      "kota": "Jabodebek-Banten",
+      "total_idx_2026q3": 110.59,
+      "qtq_pct": 0.08,
+      "yoy_pct": 0.49,
+      "kecil_yoy_pct": 0.37,
+      "menengah_yoy_pct": 0.66,
+      "besar_yoy_pct": 0.45
     },
     {
       "no": 12,
       "kota": "Surabaya",
-      "total_idx_2026q2": 108.57,
-      "qtq_pct": -0.08,
-      "yoy_pct": -0.1,
-      "kecil_yoy_pct": -0.88,
-      "menengah_yoy_pct": -0.93,
-      "besar_yoy_pct": 0.2
+      "total_idx_2026q3": 108.61,
+      "qtq_pct": 0.04,
+      "yoy_pct": 0.16,
+      "kecil_yoy_pct": -0.14,
+      "menengah_yoy_pct": -0.58,
+      "besar_yoy_pct": 0.38
+    },
+    {
+      "no": 11,
+      "kota": "Manado",
+      "total_idx_2026q3": 113.05,
+      "qtq_pct": -0.12,
+      "yoy_pct": 0.15,
+      "kecil_yoy_pct": 0.22,
+      "menengah_yoy_pct": 0.07,
+      "besar_yoy_pct": 0.22
+    },
+    {
+      "no": 2,
+      "kota": "Bandar Lampung",
+      "total_idx_2026q3": 105.63,
+      "qtq_pct": 0.15,
+      "yoy_pct": 0.15,
+      "kecil_yoy_pct": 0.1,
+      "menengah_yoy_pct": 0.09,
+      "besar_yoy_pct": 0.18
+    },
+    {
+      "no": 5,
+      "kota": "Palembang",
+      "total_idx_2026q3": 108.62,
+      "qtq_pct": 0,
+      "yoy_pct": 0.06,
+      "kecil_yoy_pct": 0.26,
+      "menengah_yoy_pct": 0,
+      "besar_yoy_pct": 0
+    },
+    {
+      "no": 7,
+      "kota": "Yogyakarta",
+      "total_idx_2026q3": 114.92,
+      "qtq_pct": 0.41,
+      "yoy_pct": -0.05,
+      "kecil_yoy_pct": 0.27,
+      "menengah_yoy_pct": -0.94,
+      "besar_yoy_pct": 0.57
     }
   ],
   "penjualan_primer": {
-    "yoy_tw2_2026_pct": -2.36,
-    "yoy_tw1_2026_pct": -25.67,
-    "qtq_tw2_2026_pct": 9.39,
-    "qtq_tw1_2026_pct": -7.69,
+    "yoy_pct": -8.43,
+    "yoy_sebelumnya_pct": -2.36,
+    "qtq_pct": -11.1,
+    "qtq_sebelumnya_pct": 9.39,
     "per_tipe_yoy_pct": {
-      "kecil": -2.88,
-      "menengah": -10.51,
-      "besar": 13.08
+      "kecil": -4.95,
+      "menengah": -15.42,
+      "besar": -10.78
     },
     "per_tipe_qtq_pct": {
-      "kecil": 30.33,
-      "menengah": -8.59,
-      "besar": 24.41
+      "kecil": -7.67,
+      "menengah": -4.55,
+      "besar": -31.75
     }
   },
   "pembiayaan_pengembang_pct": {
-    "dana_internal": 73.28,
-    "pinjaman_bank": 17.89,
-    "konsumen": 8.83
+    "dana_internal": 73.94,
+    "pinjaman_bank": 17.98,
+    "konsumen": 8.08
   },
   "skema_pembelian_konsumen_pct": {
-    "kpr": 70.05,
-    "tunai_bertahap": 20.6,
-    "tunai": 9.35
+    "kpr": 70.68,
+    "tunai_bertahap": 20.96,
+    "tunai": 8.37
   },
   "kpr_perbankan": {
-    "suku_bunga_kpr_tw2_2026_pct": 7.44,
-    "suku_bunga_kpr_tw1_2026_pct": 7.42,
-    "suku_bunga_kpr_tw2_2025_pct": 7.41,
-    "pertumbuhan_kpr_yoy_pct": 4.7,
-    "pertumbuhan_kpr_qtq_pct": 1.24,
-    "sumber_sekunder": "Laporan Bank Umum Terintegrasi (Grafik 9 & 12 SHPR TW II 2026)"
+    "suku_bunga_kpr_pct": 7.47,
+    "suku_bunga_kpr_sebelumnya_pct": 7.44,
+    "suku_bunga_kpr_setahun_lalu_pct": 7.45,
+    "pertumbuhan_kpr_yoy_pct": 4.8,
+    "pertumbuhan_kpr_qtq_pct": 1.4,
+    "sumber_sekunder": "Laporan Bank Umum Terintegrasi (Grafik 9 & 12 SHPR TW III 2026)"
   },
   "faktor_penghambat_penjualan_pct": [
     {
       "faktor": "Kenaikan harga bahan bangunan",
-      "pangsa_pct": 27.1
-    },
-    {
-      "faktor": "Suku bunga KPR",
-      "pangsa_pct": 15.96
+      "pangsa_pct": 26.24
     },
     {
       "faktor": "Masalah perizinan/birokrasi",
-      "pangsa_pct": 14.87
+      "pangsa_pct": 17.17
     },
     {
-      "faktor": "Proporsi uang muka KPR tinggi",
-      "pangsa_pct": 11.53
+      "faktor": "Suku bunga KPR",
+      "pangsa_pct": 15.71
     },
     {
       "faktor": "Perpajakan",
-      "pangsa_pct": 9.75
+      "pangsa_pct": 10.54
+    },
+    {
+      "faktor": "Proporsi uang muka KPR tinggi",
+      "pangsa_pct": 10.05
     },
     {
       "faktor": "Lainnya",
-      "pangsa_pct": 20.79
+      "pangsa_pct": 20.29
     }
   ],
   "catatan_metodologi": "Survei dilakukan face-to-face terhadap sampel pengembang (developer) di 18 kota. Hanya mencerminkan harga pasar PRIMER (rumah baru dari pengembang), bukan pasar sekunder. Wilayah Jakarta digabung dalam agregat Jabodebek-Banten (tidak dipecah per kota administrasi atau kecamatan)."

@@ -42,12 +42,12 @@ test_that("regions_jakarta.geojson memuat tepat 6 batas kota overlay DKI Jakarta
   expect_true(grepl("CC BY", gj$metadata$lisensi, ignore.case = TRUE))
 })
 
-test_that("market_summary.json memuat data resmi BI SHPR TW II 2026 & validasi silang akurat", {
+test_that("market_summary.json memuat data resmi BI SHPR TW III 2026 & validasi silang akurat", {
   p <- file.path(data_dir, "market_summary.json")
   ms <- jsonlite::fromJSON(p, simplifyVector = TRUE)
-  expect_equal(ms$periode_terbaru, "2026-Q2")
-  expect_equal(nrow(ms$seri_nasional), 22)
-  expect_equal(nrow(ms$seri_jabodebek_banten), 18)
+  expect_equal(ms$periode_terbaru, "2026-Q3")
+  expect_equal(nrow(ms$seri_nasional), 23)
+  expect_equal(nrow(ms$seri_jabodebek_banten), 19)
   expect_equal(nrow(ms$peringkat_18_kota), 18)
   expect_lt(ms$metadata$validasi_silang_tabel2_tabel3_max_diff_pp, 0.12)
 })
