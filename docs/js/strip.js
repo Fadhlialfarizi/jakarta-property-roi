@@ -3,8 +3,8 @@
  * Semuanya mengikuti lapisan peta yang aktif dan bisa diklik.
  */
 
-import { colorForValue, COOL_METRICS, KLASTER_COLORS, LOG_METRICS } from './jakarta-map.js';
-import { LAPISAN, LAPISAN_KATEGORI, KOTA, LISA_NAMA, LISA_WARNA, median, spearman } from './layers.js';
+import { colorForValue, COOL_METRICS, FAKTOR_WARNA, KAWASAN, KLASTER_COLORS, LOG_METRICS } from './jakarta-map.js';
+import { FAKTOR_NAMA, LAPISAN, LAPISAN_KATEGORI, KOTA, LISA_NAMA, LISA_WARNA, median, spearman } from './layers.js';
 
 const JUMLAH_BIN = 14;
 /** Banjir berupa hitungan kecil, jadi batas kelompoknya ditentukan sendiri. */
@@ -30,8 +30,10 @@ function buatBin(nilai, metric) {
   }));
 }
 
-/** Kategori pada lapisan klaster dan LISA. */
+/** Kategori pada lapisan klaster, kawasan, faktor terkuat, dan LISA. */
 export function kategoriLapisan(metric, official) {
+  if (metric === 'kawasan') return KAWASAN.map((k, i) => [String(i), `${i + 1}. ${k.nama}`, KLASTER_COLORS[k.warna]]);
+  if (metric === 'lokal') return Object.entries(FAKTOR_NAMA).filter(([k]) => k !== 'stasiun').map(([k, nama]) => [k, nama, FAKTOR_WARNA[k]]);
   return metric === 'klaster'
     ? official.klaster.label.map((nama, i) => [String(i), nama, KLASTER_COLORS[i]])
     : Object.entries(LISA_NAMA).map(([k, nama]) => [k, nama, LISA_WARNA[k]]);

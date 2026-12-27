@@ -4,8 +4,8 @@
  */
 
 import { iconSvg } from './icons.js';
-import { LAMP_RAMP, NEG_RAMP, KLASTER_COLORS, LISA_COLORS, rampForMetric, totalBanjir } from './jakarta-map.js';
-import { median } from './layers.js';
+import { LAMP_RAMP, NEG_RAMP, FAKTOR_WARNA, KLASTER_COLORS, LISA_COLORS, rampForMetric, totalBanjir } from './jakarta-map.js';
+import { FAKTOR_NAMA, median } from './layers.js';
 import { renderMoranScatterSvg, renderBarListSvg } from './charts.js';
 
 export function fmtNum(val, digits = 1) {
@@ -60,6 +60,8 @@ export function formatMetricValue(val, metricKey) {
   if (metricKey === 'hijau') return fmtPct(val, 1);
   if (metricKey === 'harian') return `${fmtInt(val)} tempat`;
   if (metricKey === 'klaster') return `Klaster ${Number(val) + 1}`;
+  if (metricKey === 'kawasan') return `Kawasan ${Number(val) + 1}`;
+  if (metricKey === 'lokal') return FAKTOR_NAMA[val];
   if (metricKey === 'yield') return fmtPct(val, 2);
   if (metricKey === 'growth' || metricKey === 'roi') return fmtPct(val, 2, true);
   if (metricKey === 'lisa') {
@@ -92,6 +94,14 @@ export function renderMapLegend(container, metricKey, scale, contextMode = 'off'
     : metricKey === 'klaster' ? KLASTER_SINGKAT.map((nm, i) => [nm, KLASTER_COLORS[i]]) : null;
   if (kategori) {
     container.innerHTML = kategori.map(([nm, ...w]) => `<span class="legend-dot">${w.map((c) => `<i style="background:${c}"></i>`).join('')}${nm}</span>`).join('') + garis;
+    return;
+  }
+  if (metricKey === 'kawasan') {
+    container.innerHTML = `<span>Nomor menandai kawasan, warna hanya pembeda</span>${garis}`;
+    return;
+  }
+  if (metricKey === 'lokal') {
+    container.innerHTML = ['scbd', 'padat', 'tinggi', 'tidak'].map((k) => `<span class="legend-dot"><i style="background:${FAKTOR_WARNA[k]}"></i>${{ scbd: 'SCBD', padat: 'Kepadatan', tinggi: 'Ketinggian', tidak: 'Tidak jelas' }[k]}</span>`).join('') + garis;
     return;
   }
   if (!scale?.hasData) {
@@ -266,6 +276,7 @@ export function renderDataTabContent(market, benchmarks, regionMetrics, spatialA
       ['Satu Data Jakarta: banjir', 'Jan–Sep 2025, Jan–Mar 2026 · per kelurahan', '2026-12-26 · Jumlah kejadian, bukan tinggi air. Okt–Des 2025 tidak ada'],
       ['Satu Data Jakarta: kepadatan', '2019 · per kelurahan', `2026-12-26 · Dihitung ulang untuk ${official?.metadata.kepadatan_dikoreksi.join(', ')} karena luas di sumber salah skala`],
       ['LPS Penjaminan', `Des 2026–Jan 2027 · Nasional (${fmtPct(bm.acuan_suku_bunga.deposito_lps.nilai_pct, 2)})`, `${bm.acuan_suku_bunga.deposito_lps.metadata.tanggal_pengambilan} · Batas atas penjaminan`],
+      ['Kawasan dan pengaruh lokal (hitungan sendiri)', 'Ward bertetangga dan MGWR · 261 kelurahan daratan', '2026-12-27 · Batas kawasan bergantung pada metode. Pola nilai pajak, bukan sebab akibat'],
       ['Yahoo Finance', '5 thn · IHSG & Emas IDR/g', `${bm.metadata.tanggal_pengambilan} · Tanpa dividen / spread ritel`],
       ['Copernicus DEM GLO-90 lewat Open-Meteo (CC BY 4.0)', `Ketinggian · ${fmtInt(lingkungan?.metadata.jumlah.titik_ketinggian)} titik contoh`, `${lingkungan?.metadata.tanggal_pengambilan} · Mengukur permukaan, jadi atap gedung dan pohon ikut terhitung`],
       ['OpenStreetMap: ruang hijau, toko, tempat makan (ODbL 1.0)', `${fmtInt(lingkungan?.metadata.jumlah.bidang_hijau)} bidang hijau · ${fmtInt(lingkungan?.metadata.jumlah.toko_pasar)} toko dan pasar · ${fmtInt(lingkungan?.metadata.jumlah.tempat_makan)} tempat makan`, `${lingkungan?.metadata.tanggal_pengambilan} · Angka kecil bisa berarti belum dipetakan`],

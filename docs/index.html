@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="css/tokens.css?v=25" />
   <link rel="stylesheet" href="css/base.css?v=25" />
   <link rel="stylesheet" href="css/components.css?v=25" />
+  <link rel="stylesheet" href="css/kawasan.css" />
   <link rel="stylesheet" href="css/layout.css?v=25" />
   <link rel="stylesheet" href="css/cover.css?v=25" />
 </head>
@@ -437,6 +438,7 @@
           <div class="seg" role="group" aria-label="Bagian halaman data">
             <button type="button" class="seg-btn is-active" data-bagian="analisis" aria-pressed="true">Analisis</button>
             <button type="button" class="seg-btn" data-bagian="sampel" aria-pressed="false">Sampel harga</button>
+            <button type="button" class="seg-btn" data-bagian="kawasan" aria-pressed="false">Kawasan</button>
             <button type="button" class="seg-btn" data-bagian="sumber" aria-pressed="false">Sumber</button>
           </div>
         </header>
@@ -479,6 +481,8 @@
             <div class="tabel-gulir"><table class="compact-table"><thead><tr><th>Wilayah</th><th class="num">Kelurahan</th><th class="num">Baris</th><th class="kanan">Status</th></tr></thead><tbody id="reliability-tbody"></tbody></table></div>
           </section>
         </div>
+
+        <div class="data-grid" id="data-kawasan" data-isi="kawasan" hidden></div>
 
         <div data-isi="sumber" hidden>
           <section class="kartu">
