@@ -24,16 +24,13 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Run JS unit tests (ROI, Monte Carlo, Spatial Stats)
-        run: node --test tests/test_roi_engine.mjs tests/test_spatial_stats.mjs
+      - name: Run JS unit tests
+        run: node --test tests/*.mjs
 
-      - name: Setup R
-        uses: r-lib/actions/setup-r@v2
-        with:
-          use-public-rspm: true
-
-      - name: Install R test packages
-        run: Rscript -e "install.packages(c('jsonlite', 'testthat', 'curl'), repos = 'https://cloud.r-project.org')"
+      - name: Install R and packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends r-base-core r-cran-jsonlite r-cran-testthat r-cran-curl
 
       - name: Run R pipeline tests
         run: Rscript -e "testthat::test_file('data-pipeline/tests/test_pipeline.R', reporter='stop')"
@@ -46,13 +43,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup R
-        uses: r-lib/actions/setup-r@v2
-        with:
-          use-public-rspm: true
-
-      - name: Install R packages
-        run: Rscript -e "install.packages(c('jsonlite', 'testthat', 'curl'), repos = 'https://cloud.r-project.org')"
+      - name: Install R and packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends r-base-core r-cran-jsonlite r-cran-testthat r-cran-curl
 
       - name: Refresh macroeconomic benchmarks (IHSG, Gold IDR/g)
         run: Rscript data-pipeline/03_fetch_benchmarks.R
