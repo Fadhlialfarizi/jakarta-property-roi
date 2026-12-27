@@ -1,0 +1,42 @@
+/* Halaman Temuan dan tabel Metode */
+
+.temuan-tata { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px; }
+.temuan-gambar { display: flex; flex-direction: column; min-height: 0; }
+.temuan-gambar canvas { flex: 1; min-height: 0; width: 100%; }
+.temuan-gambar .ket { padding: 8px 0 4px; text-align: center; }
+.temuan-grafik { flex: 1; align-content: center; padding: 0 8px; }
+.temuan-daftar { min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+
+.temuan { border-bottom: 1px solid var(--line); }
+.temuan-kepala { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: baseline; gap: 16px; width: 100%; min-height: 64px; padding: 16px 8px 14px 0; border: 0; background: none; text-align: left; color: var(--text-2); }
+.temuan-kepala strong { font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--text-1); }
+.temuan-kepala span { font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; }
+.temuan-kepala:hover span, .is-buka .temuan-kepala span { color: var(--text-1); }
+.is-buka .temuan-kepala strong { color: var(--lamp); }
+.temuan-isi { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 0 8px 20px 132px; font-size: var(--fs-14); line-height: 1.6; color: var(--text-2); }
+.temuan-isi p { max-width: 58ch; }
+.temuan-batas { max-width: 64ch; padding: 18px 8px 8px 0; font-size: var(--fs-13); }
+
+.metode > div { display: grid; grid-template-columns: 130px minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; padding: 11px 0; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 1.5; color: var(--text-1); }
+.metode strong { font-weight: 600; }
+.metode-batas { color: var(--text-2); }
+.metode-uji > div { grid-template-columns: 1fr; gap: 2px; }
+.metode-uji span { color: var(--text-2); }
+.kartu .ket a { color: var(--lamp); text-decoration: underline; text-underline-offset: 2px; }
+[data-isi='metode'].data-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.data-scroll { overflow-y: auto; }
+
+@media (max-width: 1023px) {
+  .temuan-tata { display: block; }
+  .temuan-gambar { position: sticky; top: -18px; z-index: 2; height: 34dvh; margin: 0 -16px; padding: 4px 16px 0; border-bottom: 1px solid var(--line); background: var(--bg-0); }
+  .temuan-daftar { overflow: visible; }
+  .temuan-kepala { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; padding-right: 0; }
+  .temuan-kepala strong { font-size: 24px; }
+  .temuan-kepala span { font-size: 16px; }
+  .temuan-isi { padding: 0 0 18px; }
+  .temuan-isi .btn { min-height: 44px; }
+  .metode > div { grid-template-columns: 1fr; gap: 3px; }
+  [data-isi='metode'].data-grid { grid-template-columns: minmax(0, 1fr); }
+  .halaman-judul .seg { max-width: 100%; overflow-x: auto; }
+  .menu-btn { min-width: 0; }
+}

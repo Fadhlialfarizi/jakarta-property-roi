@@ -10,6 +10,7 @@ import { createCityLightMap, getMetricValue, totalBanjir } from './jakarta-map.j
 import { LAPISAN, GRUP_LAPISAN, LISA_NAMA, pembacaNilai } from './layers.js';
 import { renderStrip } from './strip.js';
 import { renderRingkasan, renderProfil } from './wilayah.js';
+import { renderTemuan, renderMetode } from './temuan.js';
 import { calculatePropertyRoi, compareAlternativeAssets, checkAssumptionWarnings, solveDecisionTargets, compareBuyVsRent, evaluateInvestmentMetrics } from './roi-engine.js';
 import { runMonteCarloSimulation } from './monte-carlo.js';
 import { analyzeSpatialPricing, analyzeSpatialNjop, parseUserListingCsv, buildBlankListingCsvTemplate } from './spatial-stats.js';
@@ -33,7 +34,7 @@ import {
 } from './ui.js';
 
 const IS_DEV = new URLSearchParams(window.location.search).get('dev') === '1';
-const VALID_TABS = new Set(['wilayah', 'kalkulator', 'data']);
+const VALID_TABS = new Set(['wilayah', 'kalkulator', 'data', 'temuan']);
 const VALID_METRICS = new Set(Object.keys(LAPISAN));
 /** Metrik yang baru terisi setelah pengguna memuat sampel harga/sewa. */
 const SAMPLE_METRICS = new Set(Object.keys(LAPISAN).filter((m) => LAPISAN[m].sampel));
@@ -217,14 +218,39 @@ function switchTab(tabId) {
   viewPeta.hidden = state.activeTab !== 'wilayah';
   viewKalk.hidden = state.activeTab !== 'kalkulator';
   viewData.hidden = state.activeTab !== 'data';
+  const viewTemuan = document.getElementById('view-temuan');
+  viewTemuan.hidden = state.activeTab !== 'temuan';
 
-  const activeEl = state.activeTab === 'wilayah' ? viewPeta : state.activeTab === 'kalkulator' ? viewKalk : viewData;
+  const activeEl = { wilayah: viewPeta, kalkulator: viewKalk, data: viewData, temuan: viewTemuan }[state.activeTab];
   if (prevTab !== state.activeTab) replayAnim(activeEl, 'is-page-entering');
 
   writeHashState();
   if (state.activeTab === 'wilayah') refreshWilayahPanel();
   if (state.activeTab === 'kalkulator') recomputeCalculator();
   if (state.activeTab === 'data') renderDataTab();
+  if (state.activeTab === 'temuan') bukaTemuan();
+}
+
+let gambarUlangTemuan = null;
+function bukaTemuan() {
+  gambarUlangTemuan = renderTemuan(document.getElementById('temuan-tata'), {
+    kelurahan: state.activeRegionMetrics.kelurahan.filter((k) => k.wilayah_id !== 'kep_seribu'),
+    transit: state.transitAccess.kelurahan,
+    lisa: state.spatialAnalysis?.lisaByKode || {},
+    geojson: state.kelGeojson,
+    official: state.official,
+    spatialAnalysis: state.spatialAnalysis,
+    market: state.market,
+    benchmarks: state.benchmarks,
+    model: state.modelSpasial,
+    onBuka: (t) => {
+      if (t.lapisan) {
+        selectKelurahan(null, false, { preserveTab: true });
+        setMetric(t.lapisan);
+      }
+      switchTab(t.tab || 'wilayah');
+    },
+  });
 }
 
 function pilihBagianData(bagian) {
@@ -243,6 +269,7 @@ function pilihBagianData(bagian) {
 function renderDataTab() {
   renderDataTabContent(state.market, state.benchmarks, state.activeRegionMetrics, state.spatialAnalysis, state.contextLines, state.mediaMeta, state.transitAccess, state.demographics, state.amenities, state.official, state.lingkungan);
   document.getElementById('btn-data-try-demo')?.addEventListener('click', () => enableDemoMode());
+  renderMetode(document.getElementById('data-metode'), { official: state.official, transit: state.transitAccess });
 }
 
 function setPopoverOpen(open) {
@@ -1117,7 +1144,10 @@ function wireEvents() {
   let jeda = null;
   window.addEventListener('resize', () => {
     clearTimeout(jeda);
-    jeda = setTimeout(refreshWilayahPanel, 200);
+    jeda = setTimeout(() => {
+      refreshWilayahPanel();
+      if (state.activeTab === 'temuan') gambarUlangTemuan?.();
+    }, 200);
   }, { passive: true });
 
   // Combobox topbar (stasiun + kelurahan) & kalkulator

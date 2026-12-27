@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="css/components.css?v=25" />
   <link rel="stylesheet" href="css/layout.css?v=25" />
   <link rel="stylesheet" href="css/cover.css?v=25" />
+  <link rel="stylesheet" href="css/temuan.css" />
 </head>
 <body>
   <a href="#side-panel" class="skip-link">Loncat ke panel data</a>
@@ -35,6 +36,7 @@
       <span class="cover-vsep" aria-hidden="true"></span>
       <span class="cover-scope">267 Kelurahan · DKI Jakarta</span>
       <nav class="cover-links" aria-label="Navigasi cepat">
+        <button type="button" class="cover-link" data-cover-nav="temuan">Temuan</button>
         <button type="button" class="cover-link" data-cover-nav="wilayah">Peta</button>
         <button type="button" class="cover-link" data-cover-nav="kalkulator">Kalkulator</button>
         <button type="button" class="cover-link" data-cover-nav="data">Data</button>
@@ -114,6 +116,7 @@
         <span class="wordmark-dot" aria-hidden="true"></span><span>Jakarta ROI</span>
       </a>
       <button type="button" class="menu-btn" id="btn-to-cover" title="Kembali ke halaman depan"><span data-icon="home" data-icon-size="20"></span>Beranda</button>
+      <button type="button" class="menu-btn" data-tab="temuan"><span data-icon="temuan" data-icon-size="20"></span>Temuan</button>
       <button type="button" class="menu-btn" data-tab="wilayah" aria-current="page"><span data-icon="map" data-icon-size="20"></span>Peta</button>
       <button type="button" class="menu-btn" data-tab="kalkulator"><span data-icon="calculator" data-icon-size="20"></span>Kalkulator</button>
       <button type="button" class="menu-btn" data-tab="data"><span data-icon="table" data-icon-size="20"></span>Data</button>
@@ -168,6 +171,15 @@
             </div>
           </div>
         </aside>
+      </div>
+
+      <!-- ==================== TEMUAN ==================== -->
+      <div class="halaman" id="view-temuan" hidden>
+        <header class="halaman-judul">
+          <h1>Temuan</h1>
+          <p>Yang paling terlihat dari data 267 kelurahan. Pilih satu untuk melihatnya di peta.</p>
+        </header>
+        <div class="temuan-tata" id="temuan-tata"></div>
       </div>
 
       <!-- ==================== KALKULATOR ==================== -->
@@ -438,6 +450,7 @@
             <button type="button" class="seg-btn is-active" data-bagian="analisis" aria-pressed="true">Analisis</button>
             <button type="button" class="seg-btn" data-bagian="sampel" aria-pressed="false">Sampel harga</button>
             <button type="button" class="seg-btn" data-bagian="sumber" aria-pressed="false">Sumber</button>
+            <button type="button" class="seg-btn" data-bagian="metode" aria-pressed="false">Metode</button>
           </div>
         </header>
 
@@ -487,6 +500,8 @@
             <div class="tabel-gulir"><table class="compact-table tabel-sumber"><thead><tr><th>Sumber, periode, dan cakupan</th><th>Tanggal ambil dan batasannya</th></tr></thead><tbody id="data-sources-tbody"></tbody></table></div>
           </section>
         </div>
+
+        <div class="data-grid" id="data-metode" data-isi="metode" hidden></div>
         </div>
       </div>
     </main>
