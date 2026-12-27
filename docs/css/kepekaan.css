@@ -1,0 +1,27 @@
+/* Kepekaan ROI pada kartu hasil kalkulator */
+
+.hasil-tampilan { align-self: flex-start; margin-top: 4px; }
+.peka-kunci { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 4px; font-size: var(--fs-12); color: var(--text-2); }
+.peka-kunci span { display: inline-flex; align-items: center; gap: 6px; }
+.peka-kunci i { width: 10px; height: 10px; border-radius: 3px; background: var(--cyan); }
+.peka-kunci i.is-naik { background: var(--lamp); }
+.peka-baris { display: grid; grid-template-columns: 116px minmax(0, 1fr) 132px; align-items: center; gap: 14px; min-height: 34px; font-size: var(--fs-13); color: var(--text-1); }
+.peka-baris small { display: block; font-size: 11px; line-height: 1.2; color: var(--text-2); }
+.peka-jalur { position: relative; align-self: stretch; background: linear-gradient(var(--line-strong), var(--line-strong)) var(--dasar) 0 / 1px 100% no-repeat; }
+.peka-jalur i { position: absolute; top: 50%; height: 12px; margin-top: -6px; border-radius: 3px; }
+.peka-jalur .is-turun { background: var(--cyan); }
+.peka-jalur .is-naik { background: var(--lamp); }
+.peka-nilai { text-align: right; font-size: var(--fs-12); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text-2); }
+#calc-kepekaan .ket { max-width: 68ch; }
+
+@media (max-width: 640px) {
+  .hasil-tampilan .seg-btn { min-height: 38px; }
+  .peka-baris { grid-template-columns: 104px minmax(0, 1fr); gap: 2px 12px; padding: 6px 0; }
+  .peka-jalur { min-height: 16px; }
+  .peka-nilai { grid-column: 2; text-align: left; font-size: 11px; }
+}
+
+@media (min-width: 1024px) {
+  .hitung .hitung-hasil { overflow-y: auto; }
+  .hitung .hitung-hasil > * { flex-shrink: 0; }
+}

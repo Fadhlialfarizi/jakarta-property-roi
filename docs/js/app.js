@@ -20,6 +20,7 @@ import { runMonteCarloSimulation } from './monte-carlo.js';
 import { pasangKawasan, renderKawasan } from './kawasan.js';
 import { analyzeSpatialPricing, analyzeSpatialNjop, parseUserListingCsv, buildBlankListingCsvTemplate } from './spatial-stats.js';
 import { renderMonteCarloSvg, renderAssetCompareSvg, renderBuyVsRentSvg } from './charts.js';
+import { hitungKepekaan, renderKepekaan } from './kepekaan.js';
 import {
   fmtPct,
   fmtInt,
@@ -1053,6 +1054,7 @@ function recomputeCalculator() {
   renderBuyVsRentSvg(bvrChart, bvr);
 
   renderMonteCarloSvg(document.getElementById('calc-mc-chart'), mc, { depositoRiilPct: dep.tahunanRiilPct });
+  renderKepekaan(document.getElementById('calc-kepekaan'), hitungKepekaan(inputs, state.taxCfg));
   renderAssetCompareSvg(assetsChart, p.p50, p.p10, p.p90, assets);
   renderCalcCosts(costsHost, roi, inputs);
 
@@ -1338,6 +1340,14 @@ function wireEvents() {
   document.getElementById('btn-calc-csv')?.addEventListener('click', () => {
     if (lastCalc) exportCalcCsv(lastCalc.inputs, lastCalc.roi, lastCalc.mc, lastCalc.assets);
   });
+  document.querySelectorAll('[data-hasil]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-hasil]').forEach((x) => {
+      x.classList.toggle('is-active', x === b);
+      x.setAttribute('aria-pressed', String(x === b));
+    });
+    document.getElementById('calc-mc-chart').hidden = b.dataset.hasil !== 'sebaran';
+    document.getElementById('calc-kepekaan').hidden = b.dataset.hasil !== 'kepekaan';
+  }));
   document.getElementById('btn-calc-save-a')?.addEventListener('click', () => {
     if (!lastCalc) return;
     state.savedScenarioA = {
