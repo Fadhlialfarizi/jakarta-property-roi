@@ -11,6 +11,8 @@ export const LAPISAN = {
   growth: { grup: 'Nilai', nama: 'Pertumbuhan harga', ket: 'Perubahan harga setahun dari sampel yang kamu muat.', sampel: true },
   roi: { grup: 'Nilai', nama: 'ROI', ket: 'Estimasi imbal hasil setahun dari sampel yang kamu muat.', sampel: true },
   njop: { grup: 'Nilai', nama: 'Nilai tanah (NJOP)', ket: 'Nilai tanah per m² untuk pajak tahun 2026. Bukan harga pasar.' },
+  tetangga: { grup: 'Nilai', nama: 'Efek tetangga', ket: 'Bagian NJOP yang menurut model berasal dari nilai dan ciri kelurahan di sekitarnya, dibanding rata-rata Jakarta. Klik satu kelurahan untuk melihat riaknya.' },
+  sisa: { grup: 'Nilai', nama: 'Di luar perkiraan', ket: 'NJOP di atas atau di bawah perkiraan model. Bukan tanda mahal atau murah, karena NJOP adalah nilai pajak.' },
   banjir: { grup: 'Risiko', nama: 'Banjir tercatat', ket: 'Jumlah kejadian Jan–Sep 2025 dan Jan–Mar 2026. Tanpa catatan bukan berarti bebas banjir.' },
   tinggi: { grup: 'Risiko', nama: 'Ketinggian', ket: 'Meter di atas permukaan laut dari data satelit. Atap gedung ikut terukur, jadi ini perkiraan.' },
   transit: { grup: 'Akses', nama: 'Transit', ket: 'Skor kedekatan ke stasiun rel (70%) dan halte Transjakarta (30%).' },

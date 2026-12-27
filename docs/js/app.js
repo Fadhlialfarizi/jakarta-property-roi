@@ -6,9 +6,10 @@
 
 import { hydrateIcons } from './icons.js';
 import { createCoverController } from './cover.js';
-import { createCityLightMap, getMetricValue, totalBanjir } from './jakarta-map.js';
+import { createCityLightMap, getMetricValue, totalBanjir, MODEL_METRICS } from './jakarta-map.js';
 import { LAPISAN, GRUP_LAPISAN, LISA_NAMA, pembacaNilai } from './layers.js';
 import { renderStrip } from './strip.js';
+import { hitungRiak, renderEfekTetangga } from './efek-tetangga.js';
 import { renderRingkasan, renderProfil } from './wilayah.js';
 import { calculatePropertyRoi, compareAlternativeAssets, checkAssumptionWarnings, solveDecisionTargets, compareBuyVsRent, evaluateInvestmentMetrics } from './roi-engine.js';
 import { runMonteCarloSimulation } from './monte-carlo.js';
@@ -60,6 +61,9 @@ const state = {
   savedScenarioA: null,
   spatialWeights: null,
   spatialAnalysis: null,
+  modelSpasial: null,
+  riak: null,
+  riakAsal: null,
   mediaMap: {},
   mediaMeta: null,
   taxCfg: null,
@@ -96,13 +100,14 @@ function computeJakartaAverages(metrics) {
 }
 
 /** Tempelkan data resmi (`resmi`) serta ketinggian, ruang hijau, dan tempat belanja (`ling`) ke tiap kelurahan. */
-function attachContext(metrics, official, lingkungan) {
+function attachContext(metrics, official, lingkungan, model = null) {
   return {
     ...metrics,
     kelurahan: metrics.kelurahan.map((k) => ({
       ...k,
       resmi: official.kelurahan[k.kode_kel] || null,
       ling: lingkungan.kelurahan[k.kode_kel] || null,
+      mdl: model?.kelurahan[k.kode_kel] || null,
     })),
   };
 }
@@ -242,6 +247,11 @@ function pilihBagianData(bagian) {
 
 function renderDataTab() {
   renderDataTabContent(state.market, state.benchmarks, state.activeRegionMetrics, state.spatialAnalysis, state.contextLines, state.mediaMeta, state.transitAccess, state.demographics, state.amenities, state.official, state.lingkungan);
+  renderEfekTetangga(document.getElementById('data-efek'), state.modelSpasial);
+  document.querySelector('[data-aksi="peta-efek"]')?.addEventListener('click', () => {
+    setMetric('tetangga');
+    switchTab('wilayah');
+  });
   document.getElementById('btn-data-try-demo')?.addEventListener('click', () => enableDemoMode());
 }
 
@@ -359,9 +369,26 @@ function clearStationMode(resetMap = false) {
   refreshWilayahPanel();
 }
 
+/** Riak kelurahan terpilih, dipakai peta (lapisan efek tetangga) dan profil. */
+function riakPilihan() {
+  return state.modelSpasial && state.selectedKodeKel ? hitungRiak(state.selectedKodeKel, state.spatialWeights.kelurahan, state.modelSpasial.rho) : new Map();
+}
+
+/** Samakan riak di peta dengan lapisan dan pilihan saat ini. Aman dipanggil berulang. */
+function syncRiak() {
+  const asal = state.activeMetric === 'tetangga' ? state.selectedKodeKel : null;
+  if (asal === state.riakAsal) return;
+  state.riakAsal = asal;
+  const riak = asal ? riakPilihan() : new Map();
+  state.riak = riak.size ? riak : null;
+  state.map?.setRiak(state.riak);
+  syncContextControlUi();
+}
+
 function refreshWilayahPanel() {
   const host = document.getElementById('view-wilayah');
   if (!host || !state.activeRegionMetrics) return;
+  syncRiak();
   const semua = state.activeRegionMetrics.kelurahan;
   const daratan = semua.filter((k) => k.wilayah_id !== 'kep_seribu');
   const lisaByKode = state.spatialAnalysis?.lisaByKode || {};
@@ -383,6 +410,9 @@ function refreshWilayahPanel() {
       allKelMap: state.allKelMap,
       trMap,
       official: state.official,
+      riak: riakPilihan(),
+      riakAktif: state.activeMetric === 'tetangga',
+      onRiak: () => setMetric('tetangga'),
       onPilih: pilih,
       onTutup: () => selectKelurahan(null, true),
       onHitung: hitungDiSini,
@@ -493,6 +523,7 @@ function selectKelurahan(kode, animateMap = true, { preserveTab = false } = {}) 
     state.map?.clearStationRadius();
   }
   clearActiveKota();
+  syncRiak();
   if (state.selectedKodeKel) syncCalcKelLabel(state.selectedKodeKel);
   else document.getElementById('kel-search').value = '';
   writeHashState();
@@ -516,7 +547,7 @@ function selectKelurahan(kode, animateMap = true, { preserveTab = false } = {}) 
 /** Isi menu lapisan. Lapisan sampel baru muncul setelah sampel dimuat, LISA setelah pola spasial bisa dihitung. */
 function renderMenuLapisan() {
   const lisaAda = state.spatialAnalysis?.status === 'aktif';
-  const boleh = (m) => (LAPISAN[m].sampel ? hasSample() : m !== 'lisa' || lisaAda);
+  const boleh = (m) => (LAPISAN[m].sampel ? hasSample() : MODEL_METRICS.has(m) ? Boolean(state.modelSpasial) : m !== 'lisa' || lisaAda);
   if (!boleh(state.activeMetric)) setMetric(defaultMetric());
   const menu = document.getElementById('menu-lapisan');
   menu.innerHTML = GRUP_LAPISAN.map((g) => `<div class="menu-grup" role="group" aria-label="${g}"><span>${g}</span>${Object.entries(LAPISAN)
@@ -533,7 +564,7 @@ function syncContextControlUi() {
     btn.setAttribute('aria-pressed', String(active));
     btn.title = mode === 'full' ? 'Sembunyikan jalur rel, stasiun, dan jalan utama' : 'Tampilkan jalur MRT, LRT, KRL, stasiun, dan jalan utama';
   }
-  renderMapLegend(document.getElementById('map-legend'), state.activeMetric, state.map?.getScale(), mode);
+  renderMapLegend(document.getElementById('map-legend'), state.activeMetric, state.map?.getScale(), mode, state.riak);
 }
 
 function syncLapisanUi() {
@@ -1374,7 +1405,9 @@ async function boot() {
   state.benchmarks = await benchRes.json();
   state.official = await offRes.json();
   state.lingkungan = await lingRes.json();
-  state.repoRegionMetrics = attachContext(await regRes.json(), state.official, state.lingkungan);
+  // Hasil model hanya menambah lapisan. Tanpa berkas ini dashboard tetap berjalan.
+  state.modelSpasial = await fetch('data/spatial_models_jakarta.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  state.repoRegionMetrics = attachContext(await regRes.json(), state.official, state.lingkungan, state.modelSpasial);
   state.kelGeojson = await kelGeoRes.json();
   state.kotaGeojson = await kotaGeoRes.json();
   state.contextLines = await ctxRes.json();
@@ -1467,6 +1500,11 @@ async function boot() {
         shortLine = `NJOP ${valText}`;
       } else if (m === 'banjir') {
         shortLine = `Banjir ${valText}`;
+      } else if (m === 'tetangga') {
+        if (extra?.riak != null) shortLine = item.kode_kel === state.selectedKodeKel ? 'Naik 10%' : extra.riak ? `Ikut naik ${fmtPct(extra.riak, 1)}` : 'Hampir tidak ikut naik';
+        else if (!isEmpty) shortLine = `Karena tetangga ${valText}`;
+      } else if (m === 'sisa' && !isEmpty) {
+        shortLine = `${valText} dari perkiraan`;
       } else if (m === 'padat') {
         shortLine = `${valText} (2019)`;
       } else if (m === 'tinggi') {

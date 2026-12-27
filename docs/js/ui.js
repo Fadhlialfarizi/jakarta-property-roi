@@ -7,6 +7,7 @@ import { iconSvg } from './icons.js';
 import { LAMP_RAMP, NEG_RAMP, KLASTER_COLORS, LISA_COLORS, rampForMetric, totalBanjir } from './jakarta-map.js';
 import { median } from './layers.js';
 import { renderMoranScatterSvg, renderBarListSvg } from './charts.js';
+import { MODEL_METRICS } from './jakarta-map.js';
 
 export function fmtNum(val, digits = 1) {
   if (val === null || val === undefined || Number.isNaN(Number(val))) return '—';
@@ -54,6 +55,7 @@ export function formatMetricValue(val, metricKey) {
   if (val === null || val === undefined) return 'Data belum tersedia';
   if (metricKey === 'transit' || metricKey === 'amenities') return `Skor ${fmtInt(val)}/100`;
   if (metricKey === 'harga' || metricKey === 'njop') return fmtRpM2(val);
+  if (MODEL_METRICS.has(metricKey)) return fmtPct(Math.round(val), 0, true);
   if (metricKey === 'banjir') return Number(val) === 0 ? 'tanpa catatan' : `${fmtInt(val)} kejadian`;
   if (metricKey === 'padat') return `${fmtInt(val)} jiwa/km²`;
   if (metricKey === 'tinggi') return `${fmtInt(val)} mdpl`;
@@ -74,14 +76,20 @@ export function formatBatas(val, metricKey) {
   if (metricKey === 'harga' || metricKey === 'njop') return `${fmtNum(Number(val) / 1e6, 1)} jt`;
   if (metricKey === 'yield' || metricKey === 'hijau') return fmtPct(val, 1);
   if (metricKey === 'growth' || metricKey === 'roi') return fmtPct(val, 1, true);
+  if (MODEL_METRICS.has(metricKey)) return fmtPct(Math.round(val), 0, true);
   if (metricKey === 'tinggi') return `${fmtInt(val)} m`;
   return fmtInt(val);
 }
 
 const KLASTER_SINGKAT = ['Nilai tinggi', 'Padat', 'Banjir', 'Jauh stasiun'];
 
-export function renderMapLegend(container, metricKey, scale, contextMode = 'off') {
+export function renderMapLegend(container, metricKey, scale, contextMode = 'off', riak = null) {
   if (!container) return;
+  if (riak) {
+    const p = [...riak.values()].map((r) => r.persen);
+    container.innerHTML = `<span>Ikut naik</span><span>${fmtPct(Math.min(...p), 2)}</span><span class="legend-ramp">${LAMP_RAMP.map((c) => `<i style="background:${c}"></i>`).join('')}</span><span>${fmtPct(Math.max(...p), 1)}</span>`;
+    return;
+  }
   const garis = contextMode === 'full'
     ? '<span class="legend-dot"><i class="legend-transit-line"></i>Jalur rel</span>'
     : contextMode === 'artery'
@@ -100,7 +108,7 @@ export function renderMapLegend(container, metricKey, scale, contextMode = 'off'
   }
   const ramp = (warna) => `<span class="legend-ramp">${warna.map((c) => `<i style="background:${c}"></i>`).join('')}</span>`;
   container.innerHTML = `${scale.hasNeg ? `<span>${formatBatas(scale.minNeg, metricKey)}</span>${ramp([...NEG_RAMP].reverse())}` : ''}
-    <span>${formatBatas(scale.minPos, metricKey)}</span>${ramp(rampForMetric(metricKey))}<span>${formatBatas(scale.maxPos, metricKey)}</span>${garis}`;
+    <span>${formatBatas(scale.minPos, metricKey)}</span>${ramp(rampForMetric(metricKey))}<span>${formatBatas(scale.maxPos, metricKey)}${MODEL_METRICS.has(metricKey) ? ' ke atas' : ''}</span>${garis}`;
 }
 
 export function renderCalcCosts(container, roiRes, inputs) {
@@ -265,6 +273,7 @@ export function renderDataTabContent(market, benchmarks, regionMetrics, spatialA
       ['NJOP bumi 2026 (Kepgub DKI 27/2026)', '244.686 baris jalan/blok · 267 kel.', '2026-12-26 · Nilai pajak, bukan harga pasar. Median per kelurahan, bobot sama tiap baris'],
       ['Satu Data Jakarta: banjir', 'Jan–Sep 2025, Jan–Mar 2026 · per kelurahan', '2026-12-26 · Jumlah kejadian, bukan tinggi air. Okt–Des 2025 tidak ada'],
       ['Satu Data Jakarta: kepadatan', '2019 · per kelurahan', `2026-12-26 · Dihitung ulang untuk ${official?.metadata.kepadatan_dikoreksi.join(', ')} karena luas di sumber salah skala`],
+      ['Model spasial NJOP (hitungan sendiri)', 'Spatial Durbin · 261 kelurahan daratan', '2026-12-27 · Pola nilai pajak antarwilayah, bukan harga pasar dan bukan sebab akibat'],
       ['LPS Penjaminan', `Des 2026–Jan 2027 · Nasional (${fmtPct(bm.acuan_suku_bunga.deposito_lps.nilai_pct, 2)})`, `${bm.acuan_suku_bunga.deposito_lps.metadata.tanggal_pengambilan} · Batas atas penjaminan`],
       ['Yahoo Finance', '5 thn · IHSG & Emas IDR/g', `${bm.metadata.tanggal_pengambilan} · Tanpa dividen / spread ritel`],
       ['Copernicus DEM GLO-90 lewat Open-Meteo (CC BY 4.0)', `Ketinggian · ${fmtInt(lingkungan?.metadata.jumlah.titik_ketinggian)} titik contoh`, `${lingkungan?.metadata.tanggal_pengambilan} · Mengukur permukaan, jadi atap gedung dan pohon ikut terhitung`],

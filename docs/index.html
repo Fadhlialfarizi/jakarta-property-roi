@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="css/base.css?v=25" />
   <link rel="stylesheet" href="css/components.css?v=25" />
   <link rel="stylesheet" href="css/layout.css?v=25" />
+  <link rel="stylesheet" href="css/efek.css" />
   <link rel="stylesheet" href="css/cover.css?v=25" />
 </head>
 <body>
@@ -436,6 +437,7 @@
           <p>Hasil analisis, impor sampel harga, dan asal semua angka di dashboard ini.</p>
           <div class="seg" role="group" aria-label="Bagian halaman data">
             <button type="button" class="seg-btn is-active" data-bagian="analisis" aria-pressed="true">Analisis</button>
+            <button type="button" class="seg-btn" data-bagian="efek" aria-pressed="false">Efek tetangga</button>
             <button type="button" class="seg-btn" data-bagian="sampel" aria-pressed="false">Sampel harga</button>
             <button type="button" class="seg-btn" data-bagian="sumber" aria-pressed="false">Sumber</button>
           </div>
@@ -461,6 +463,8 @@
             <div class="svg-chart" id="data-kota18-chart"></div>
           </section>
         </div>
+
+        <div class="data-grid" id="data-efek" data-isi="efek" hidden></div>
 
         <div class="data-grid data-grid-2" data-isi="sampel" hidden>
           <section class="kartu">

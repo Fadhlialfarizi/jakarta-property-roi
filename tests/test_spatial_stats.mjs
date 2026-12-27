@@ -236,7 +236,7 @@ test('tiap lapisan peta punya nama, penjelasan, kelompok, dan nilai dari data re
   const trMap = baca('transit_accessibility').kelurahan;
   const amMap = baca('amenities_jakarta').kelurahan;
   const kode = '31.71.06.1001';
-  const menteng = { kode_kel: kode, resmi: resmi[kode], ling: ling[kode] };
+  const menteng = { kode_kel: kode, resmi: resmi[kode], ling: ling[kode], mdl: baca('spatial_models_jakarta').kelurahan[kode] };
   for (const [m, l] of Object.entries(LAPISAN)) {
     assert.ok(l.nama && l.ket && GRUP_LAPISAN.includes(l.grup), m);
     if (l.sampel || m === 'lisa') continue;
