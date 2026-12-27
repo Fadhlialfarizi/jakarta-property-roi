@@ -1,0 +1,108 @@
+/* Mode terang. Halaman depan tetap malam karena mengikuti fotonya. */
+
+[data-tema='terang'] {
+  color-scheme: light;
+  --bg-0: #EDF1F7;
+  --bg-1: #FFFFFF;
+  --bg-2: #F1F4F9;
+  --bg-3: #DDE4EF;
+  --line: rgba(30, 50, 90, 0.14);
+  --line-strong: rgba(30, 50, 90, 0.28);
+  --surface-hi: 0 0 0 rgba(0, 0, 0, 0);
+  --text-1: #14203A;
+  --text-2: #45546E;
+  --text-3: #5A6983;
+  --orange: #A35200;
+  --lamp: #A35200;
+  --lamp-hot: #7A3D00;
+  --lamp-soft: rgba(224, 138, 30, 0.16);
+  --lamp-border: rgba(163, 82, 0, 0.4);
+  --cyan: #0B6E86;
+  --cyan-soft: rgba(11, 110, 134, 0.12);
+  --cyan-border: rgba(11, 110, 134, 0.4);
+  --error: #B3261E;
+  --error-soft: rgba(179, 38, 30, 0.1);
+  --shadow-float: 0 18px 44px rgba(30, 50, 90, 0.22);
+  --shadow-card: 0 2px 8px rgba(30, 50, 90, 0.08);
+}
+
+[data-tema='terang'] .cover-view {
+  color-scheme: dark;
+  --bg-0: #060A12;
+  --bg-1: #0B1220;
+  --bg-2: #111A2E;
+  --bg-3: #17233D;
+  --line: rgba(148, 172, 212, 0.14);
+  --line-strong: rgba(148, 172, 212, 0.25);
+  --surface-hi: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --text-1: #EFF3FA;
+  --text-2: #A6B4CC;
+  --text-3: #7D8DA8;
+  --orange: #F59E0B;
+  --lamp: #FFB547;
+  --lamp-hot: #FFE1A6;
+  --lamp-soft: rgba(255, 181, 71, 0.14);
+  --lamp-border: rgba(255, 181, 71, 0.34);
+  --cyan: #5CC8D7;
+  --shadow-float: 0 18px 44px rgba(2, 5, 12, 0.65);
+  color: var(--text-1);
+}
+
+/* Permukaan yang warnanya tertulis langsung */
+[data-tema='terang'] .menu { background: #FFFFFF; }
+[data-tema='terang'] .map-stage { background: #E6ECF4; }
+[data-tema='terang'] :is(.map-atas .search-input-wrap, .map-btn, .map-legend, .zoom-group, .map-tooltip, .chart-tooltip) { background: rgba(255, 255, 255, 0.96); }
+[data-tema='terang'] .zoom-group .map-btn { background: transparent; }
+[data-tema='terang'] .map-btn.is-active { background: #FBEBD6; }
+[data-tema='terang'] :is(.btn-lamp, .btn-lamp:hover:not(:disabled), .skip-link) { color: #FFFFFF; }
+[data-tema='terang'] .field select.clean-select { color-scheme: light; }
+[data-tema='terang'] .side-panel { box-shadow: var(--shadow-card); }
+[data-tema='terang'] .wordmark-dot { background: #F08A00; }
+[data-tema='terang'] .scale-line { border-color: rgba(20, 32, 58, 0.6); }
+[data-tema='terang'] .scale-lbl { text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9); }
+[data-tema='terang'] :is(.legend-artery-line, .legend-dot i.legend-transit-line) { border-top-color: rgba(20, 32, 58, 0.6); }
+[data-tema='terang'] .histo-bar i { box-shadow: inset 0 0 0 1px rgba(20, 32, 58, 0.18); }
+[data-tema='terang'] .histo-bar:not(:disabled):hover { background: rgba(20, 32, 58, 0.06); }
+[data-tema='terang'] .mc-legend i.mc-dash-zero { border-top-color: rgba(20, 32, 58, 0.65); }
+[data-tema='terang'] .ns-box { background: rgba(224, 138, 30, 0.3); }
+[data-tema='terang'] .menu-lapisan::backdrop { background: rgba(20, 32, 58, 0.35); }
+
+/* Keterangan foto berada di atas foto, jadi tetap terang di atas gelap */
+[data-tema='terang'] .foto:not(.foto-kosong) :is(figcaption, figcaption span) { color: #EFF3FA; }
+[data-tema='terang'] .foto a { color: #C9D4E6; }
+
+/* Grafik SVG memakai warna tetap di charts.js */
+[data-tema='terang'] svg :is([fill='#FFB547'], [fill='#FFE1A6'], [fill='#D98A33']) { fill: #C46A08; }
+[data-tema='terang'] svg text:is([fill='#FFB547'], [fill='#FFE1A6']) { fill: var(--lamp); }
+[data-tema='terang'] svg [fill='#5CC8D7'] { fill: #1F89A3; }
+[data-tema='terang'] svg text[fill='#5CC8D7'] { fill: var(--cyan); }
+[data-tema='terang'] svg :is([fill='#EFF3FA']) { fill: var(--text-1); }
+[data-tema='terang'] svg :is([fill='#A6B4CC'], [fill='#7D8DA8'], [fill='#8BA0C2'], [fill='#A3AEC6']) { fill: var(--text-2); }
+[data-tema='terang'] svg :is([fill='#5E708F'], [fill='#6A7FA3']) { fill: #8393AE; }
+[data-tema='terang'] svg [fill='#0B1220'] { fill: #FFFFFF; }
+[data-tema='terang'] svg :is([stroke='#FFB547'], [stroke='#FFE1A6']) { stroke: #C46A08; }
+[data-tema='terang'] svg [stroke='#5CC8D7'] { stroke: #1F89A3; }
+[data-tema='terang'] svg [stroke='#EFF3FA'] { stroke: var(--text-1); }
+[data-tema='terang'] svg :is([stroke='#A6B4CC'], [stroke='#7D8DA8']) { stroke: var(--text-2); }
+[data-tema='terang'] svg [stroke='#0B1220'] { stroke: #FFFFFF; }
+[data-tema='terang'] svg [stroke^='rgba(148,172,212'] { stroke: rgba(30, 50, 90, 0.24); }
+[data-tema='terang'] .mc-legend i[style*='#FFE1A6'] { background: #C46A08 !important; }
+[data-tema='terang'] .chart-tooltip span[style*='#FFB547'] { color: var(--lamp) !important; }
+[data-tema='terang'] .chart-tooltip span[style*='#5CC8D7'] { color: var(--cyan) !important; }
+[data-tema='terang'] i[style*='#2A3553'] { background: #C9D2E0 !important; }
+
+/* ---------- Tombol tema dan bahasa ---------- */
+.menu-tampilan { display: flex; flex-direction: column; gap: 4px; margin-top: auto; }
+.menu-tampilan + .menu-akhir { margin-top: 0; }
+.tampil-btn { display: grid; place-items: center; min-height: 40px; border: 1px solid transparent; border-radius: var(--radius-ctrl); background: transparent; color: var(--text-2); font-size: var(--fs-12); font-weight: 600; }
+.tampil-btn:hover { background: var(--bg-2); border-color: var(--line); color: var(--text-1); }
+.popover-body.catatan-tampilan { display: none; flex-direction: row; gap: 8px; padding-bottom: 0; }
+.catatan-tampilan .tampil-btn { flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border-color: var(--line-strong); }
+.cover-bahasa { min-width: 44px; min-height: 40px; border: 0; background: none; color: var(--text-1); font-size: 13.5px; font-weight: 600; }
+.cover-bahasa:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 1023px) {
+  .menu-tampilan { display: none; }
+  .popover-body.catatan-tampilan { display: flex; }
+  .cover-bahasa { margin-left: auto; }
+}

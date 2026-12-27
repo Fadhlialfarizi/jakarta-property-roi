@@ -19,6 +19,7 @@ Antarmuka menggunakan tema **"CITY LIGHT"**: gelap, tenang, cepat, peta jadi pus
 - **Tiga grafik di bawah peta (`docs/js/strip.js`)**: sebaran nilai, perbandingan lima kota, dan hubungan dengan nilai tanah (korelasi Spearman). Mengikuti lapisan aktif, bisa diklik untuk menyorot atau mendekatkan peta.
 - **Halaman Kalkulator**: isian di kiri, hasil di kanan. KPR *fixed* lalu *floating*, pajak dari `docs/config/tax.json`, histogram Monte Carlo 2.000 iterasi, perbandingan dengan deposito, SBN, emas, dan IHSG, target supaya setara deposito, harga dibanding NJOP, beli atau sewa, rincian biaya, simpan skenario A, salin ringkasan, dan unduh CSV.
 - **Halaman Data**: tiga bagian. `Analisis` (Moran's I, LISA, klaster K-Means, penduduk, 18 kota BI SHPR), `Sampel harga` (impor CSV lokal tanpa mengunggah ke server, keandalan sampel), dan `Sumber` (semua sumber, tanggal ambil, dan batasannya).
+- **Bahasa dan tema**: tombol `EN`/`ID` (`docs/js/bahasa.js`, kamus di `docs/js/kamus-en.js`) dan mode terang (`docs/js/tema.js`, `docs/css/tema-terang.css`). Pilihan disimpan di browser. Tautan `?lang=en` langsung membuka versi Inggris. Teks baru yang belum ada di kamus tetap tampil dalam bahasa Indonesia.
 - **Tombol `Catatan`**: dasar hukum pajak, metodologi, dan disclaimer (**bukan nasihat keuangan**).
 
 ### Mode Data Kosong & Uji UI Lokal (`?dev=1`)

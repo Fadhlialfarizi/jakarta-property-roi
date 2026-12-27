@@ -30,6 +30,52 @@ export const LISA_COLORS = {
   NS: '#2A3553',
 };
 
+// ---------- Warna untuk mode terang ----------
+const RAMP_TERANG = {
+  lamp: ['#FBF0DC', '#F6DDB0', '#EFC47F', '#E3A54E', '#C97F22', '#A05A0E', '#6E3A06'],
+  fasilitas: ['#E3F1F5', '#C6E3EB', '#9BCFDC', '#67B4C7', '#3692AB', '#1B6E87', '#0C4A5E'],
+  neg: ['#D3E9EF', '#8FCAD8', '#3F9BB3', '#0E6A82'],
+  lisa: { HH: '#C97F22', HL: '#E3A54E', LL: '#1F89A3', LH: '#8794AD', NS: '#DDE3EC' },
+};
+const RAMP_GELAP = { lamp: [...LAMP_RAMP], fasilitas: [...FACILITY_RAMP], neg: [...NEG_RAMP], lisa: { ...LISA_COLORS } };
+let petaTerang = false;
+
+/** Isi ramp diganti di tempat, jadi legenda, grafik, dan peta memakai warna yang sama. */
+export function pakaiWarnaPeta(terang) {
+  petaTerang = terang;
+  const r = terang ? RAMP_TERANG : RAMP_GELAP;
+  LAMP_RAMP.splice(0, LAMP_RAMP.length, ...r.lamp);
+  FACILITY_RAMP.splice(0, FACILITY_RAMP.length, ...r.fasilitas);
+  NEG_RAMP.splice(0, NEG_RAMP.length, ...r.neg);
+  Object.assign(LISA_COLORS, r.lisa);
+}
+
+/** Padanan mode terang untuk warna latar, garis, dan tulisan yang dipakai saat menggambar peta. */
+const PADANAN_TERANG = {
+  '#050912': '#E6ECF4', '#0A1120': '#F4F7FB', '#0F172B': '#DCE3ED', '#111B33': '#DCE3ED', '#0B1222': '#E8EDF4', '#1C2A4A': '#CBD6E5', '#1A2640': '#CBD6E5',
+  '#060A12': '#FFFFFF', '#EFF3FA': '#14203A', '#2A3553': '#DDE3EC', '#283654': '#C3CEDD', '#243354': '#C3CEDD', '#3B4F78': '#9FB0C7',
+  '#3D527C': '#7E90AE', '#6D88BE': '#5D739A', '#5A74A8': '#5D739A', '#5871A3': '#6B80A5', '#7D8DA8': '#5A6983',
+  '#FFB547': '#A35200', '#FFE1A6': '#6B3600', '#FFF6E0': '#6B3600', '#D8F6FA': '#0B5468', '#87E0EC': '#0B5468',
+  'rgba(6, 10, 18, 0.52)': 'rgba(255, 255, 255, 0.75)', 'rgba(6, 10, 18, 0.76)': 'rgba(255, 255, 255, 0.95)',
+  'rgba(6, 10, 18, 0.92)': 'rgba(255, 255, 255, 0.92)', 'rgba(6, 10, 18, 0.94)': 'rgba(255, 255, 255, 0.94)', 'rgba(6, 10, 18, 0.95)': 'rgba(255, 255, 255, 0.95)',
+  'rgba(11, 18, 32, 0.65)': 'rgba(255, 255, 255, 0.8)', 'rgba(239, 243, 250, 0.24)': 'rgba(20, 32, 58, 0.5)',
+  'rgba(239, 243, 250, 0.12)': 'rgba(20, 32, 58, 0.1)', 'rgba(239, 243, 250, 0.09)': 'rgba(20, 32, 58, 0.08)',
+  'rgba(226, 236, 248, 0.42)': 'rgba(20, 32, 58, 0.55)', 'rgba(226, 236, 248, 0.78)': 'rgba(20, 32, 58, 0.8)',
+  'rgba(196, 206, 226, 0.22)': 'rgba(20, 32, 58, 0.24)', 'rgba(148, 163, 194, 0.16)': 'rgba(20, 32, 58, 0.16)',
+  'rgba(255, 181, 71, 0.72)': 'rgba(163, 82, 0, 0.8)', 'rgba(255, 181, 71, 0.52)': 'rgba(163, 82, 0, 0.6)', 'rgba(255, 181, 71, 0.32)': 'rgba(163, 82, 0, 0.35)',
+  'rgba(92, 200, 215, 0.34)': 'rgba(11, 110, 134, 0.35)',
+};
+const warnaPeta = (v) => (petaTerang ? PADANAN_TERANG[v] ?? v : v);
+
+/** Setiap fillStyle dan strokeStyle pada konteks ini mengikuti mode terang atau gelap. */
+function ikutiTema(ctx) {
+  for (const sifat of ['fillStyle', 'strokeStyle']) {
+    const asli = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, sifat);
+    Object.defineProperty(ctx, sifat, { get: () => asli.get.call(ctx), set: (v) => asli.set.call(ctx, warnaPeta(v)) });
+  }
+  return ctx;
+}
+
 const REF_LAT = -6.2;
 const COS_LAT = Math.cos((REF_LAT * Math.PI) / 180);
 
@@ -176,7 +222,7 @@ export function createCityLightMap({
   onHover,
   onScaleChange,
 }) {
-  const ctx = canvas.getContext('2d', { alpha: false });
+  const ctx = ikutiTema(canvas.getContext('2d', { alpha: false }));
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let currentMetrics = regionMetrics;
@@ -374,7 +420,7 @@ export function createCityLightMap({
 
   // Offscreen cache untuk lapisan statis agar pan/zoom/hover berjalan 60-120 FPS (< 1 ms/frame)
   const baseCanvas = document.createElement('canvas');
-  const baseCtx = baseCanvas.getContext('2d', { alpha: false });
+  const baseCtx = ikutiTema(baseCanvas.getContext('2d', { alpha: false }));
   // Snapshot lapisan sebelumnya untuk crossfade halus saat ganti jenis peta
   const prevBaseCanvas = document.createElement('canvas');
   const prevBaseCtx = prevBaseCanvas.getContext('2d', { alpha: false });
@@ -514,8 +560,8 @@ export function createCityLightMap({
       width * 0.5, height * 0.48, Math.min(width, height) * 0.08,
       width * 0.5, height * 0.5, Math.max(width, height) * 0.72
     );
-    bgGrad.addColorStop(0, '#0A1120');
-    bgGrad.addColorStop(1, '#050912');
+    bgGrad.addColorStop(0, warnaPeta('#0A1120'));
+    bgGrad.addColorStop(1, warnaPeta('#050912'));
     baseCtx.fillStyle = bgGrad;
     baseCtx.fillRect(0, 0, width, height);
 

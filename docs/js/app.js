@@ -5,6 +5,8 @@
  */
 
 import { hydrateIcons } from './icons.js';
+import { siapkanTema } from './tema.js';
+import { siapkanBahasa } from './bahasa.js';
 import { createCoverController } from './cover.js';
 import { createCityLightMap, getMetricValue, totalBanjir } from './jakarta-map.js';
 import { LAPISAN, GRUP_LAPISAN, LISA_NAMA, pembacaNilai } from './layers.js';
@@ -1543,6 +1545,14 @@ async function boot() {
   else switchTab('wilayah');
 }
 
+/** Kanvas dan grafik menyimpan warna saat digambar, jadi perlu digambar ulang setelah tema berganti. */
+function gambarUlangSemua() {
+  if (!state.map) return;
+  state.map.setData(state.activeRegionMetrics, state.spatialAnalysis);
+  syncContextControlUi();
+  switchTab(state.activeTab);
+}
+
 function showBootError(err) {
   console.error('Boot gagal:', err);
   const host = document.getElementById('view-wilayah');
@@ -1559,4 +1569,6 @@ function showBootError(err) {
   });
 }
 
-boot().catch(showBootError);
+siapkanTema(gambarUlangSemua);
+// Kalau kamus gagal dimuat, dashboard tetap jalan dalam bahasa Indonesia
+siapkanBahasa().catch(() => {}).then(boot).catch(showBootError);
