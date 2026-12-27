@@ -205,7 +205,7 @@ function pasarHtml(market, benchmarks) {
     ${baris('Deposito LPS', fmtPct(dep.nilai_pct, 2), `(${fmtPct(dep.nilai_bersih_pct, 2)} setelah pajak)`)}
     <p class="ket" style="margin-top:12px">Indeks harga rumah baru, 2018 = 100</p>
     <div class="svg-chart" id="summary-ihpr-spark"></div>
-    <p class="ket">Survei Bank Indonesia triwulan II 2026 untuk rumah baru dari pengembang, bukan rumah bekas.</p>`;
+    <p class="ket">Survei Bank Indonesia ${market.label_periode_terbaru.replace('Triwulan', 'triwulan')} untuk rumah baru dari pengembang, bukan rumah bekas.</p>`;
 }
 
 function renderStasiun(host, c) {

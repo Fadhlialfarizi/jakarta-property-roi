@@ -278,6 +278,8 @@ export function renderDataTabContent(market, benchmarks, regionMetrics, spatialA
     </tr>`).join('');
   }
 
+  const kota18 = document.getElementById('kota18-ket');
+  if (kota18) kota18.textContent = `Perubahan setahun, survei Bank Indonesia ${market.label_periode_terbaru.replace('Triwulan', 'triwulan')}.`;
   renderBarListSvg(
     document.getElementById('data-kota18-chart'),
     market.peringkat_18_kota.map((k) => ({

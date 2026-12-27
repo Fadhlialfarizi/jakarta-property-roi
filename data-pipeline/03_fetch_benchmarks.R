@@ -159,7 +159,7 @@ out_obj <- list(
     url = "https://www.lps.go.id/",
     lisensi = "Data publik resmi & pasar terbuka",
     tanggal_pengambilan = today_str,
-    periode = "Suku bunga: Snapshot Des 2026 / TW II 2026; Seri pasar: 5 tahun bulanan terakhir",
+    periode = "Suku bunga: Snapshot Des 2026 / TW III 2026; Seri pasar: 5 tahun bulanan terakhir",
     cakupan_wilayah = "Nasional Indonesia",
     keterbatasan = "Feed API otomatis untuk SBN 10Y dan Inflasi BPS tidak tersedia stabil tanpa autentikasi; nilai acuan dicantumkan transparan dan dapat diubah pengguna di Kalkulator ROI."
   ),
@@ -195,13 +195,13 @@ out_obj <- list(
     ),
     suku_bunga_kpr_bi = list(
       nama = "Rata-rata Suku Bunga KPR Perbankan (BI SHPR)",
-      nilai_pct = 7.44,
+      nilai_pct = 7.47,
       status = "terverifikasi_pdf_bi",
       metadata = list(
-        sumber = "Bank Indonesia — Laporan SHPR TW II 2026, Grafik 9 (Laporan Bank Umum Terintegrasi)",
-        url = "https://www.bi.go.id/id/publikasi/laporan/Pages/Survei-Harga-Properti-Residensial-di-Pasar-Primer-Triwulan-II-2026.aspx",
+        sumber = "Bank Indonesia — Laporan SHPR TW III 2026, Grafik 9 (Laporan Bank Umum Terintegrasi)",
+        url = "https://www.bi.go.id/id/publikasi/laporan/Documents/SHPR_Tw_III_2026.pdf",
         tanggal_pengambilan = today_str,
-        periode = "Triwulan II 2026",
+        periode = "Triwulan III 2026",
         cakupan_wilayah = "Nasional (Bank Umum)",
         keterbatasan = "Rata-rata suku bunga KPR industri; bunga fixed promo awal bank bisa lebih rendah dan bunga floating setelah promo umumnya lebih tinggi."
       )

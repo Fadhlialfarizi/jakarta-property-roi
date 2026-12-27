@@ -400,7 +400,7 @@ export function checkAssumptionWarnings(inputs, marketSummary, benchmarks) {
     if (kprRate < biRate) {
       warnings.push(`Bunga KPR ${kprRate.toFixed(2)}% berada di bawah BI-Rate (${biRate.toFixed(2)}%). Bunga promo awal biasanya naik ke suku bunga floating setelah masa promo berakhir.`);
     } else if (kprRate > 16) {
-      warnings.push(`Bunga KPR ${kprRate.toFixed(2)}% jauh di atas rata-rata industri BI SHPR (7,44%).`);
+      warnings.push(`Bunga KPR ${kprRate.toFixed(2)}% jauh di atas rata-rata KPR perbankan (${(benchmarks?.acuan_suku_bunga?.suku_bunga_kpr_bi?.nilai_pct ?? 7.47).toFixed(2).replace('.', ',')}%).`);
     }
   }
 

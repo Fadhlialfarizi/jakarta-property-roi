@@ -11,11 +11,14 @@
   <meta property="og:title" content="Jakarta Property ROI Observatory" />
   <meta property="og:description" content="Peta vektor 267 kelurahan DKI Jakarta, analisis spasial Moran/LISA, dan kalkulator ROI properti residensial." />
   <meta property="og:url" content="https://muhamad-fadhli-alfarizi.github.io/jakarta-property-roi/" />
-  <meta property="og:image" content="https://muhamad-fadhli-alfarizi.github.io/jakarta-property-roi/og-image.svg" />
+  <meta property="og:image" content="https://muhamad-fadhli-alfarizi.github.io/jakarta-property-roi/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Peta nilai tanah NJOP 2026 di 267 kelurahan Jakarta" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Jakarta Property ROI Observatory" />
   <meta name="twitter:description" content="Peta vektor 267 kelurahan DKI Jakarta, analisis spasial Moran/LISA, dan kalkulator ROI properti residensial." />
-  <meta name="twitter:image" content="https://muhamad-fadhli-alfarizi.github.io/jakarta-property-roi/og-image.svg" />
+  <meta name="twitter:image" content="https://muhamad-fadhli-alfarizi.github.io/jakarta-property-roi/og-image.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060A12' stroke='%232A3858' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23FFB547'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/tokens.css?v=25" />
   <link rel="stylesheet" href="css/base.css?v=25" />
@@ -257,7 +260,7 @@
                 <div class="field" data-kpr-only>
                   <label for="inp-bunga">Bunga KPR</label>
                   <div class="input-affix">
-                    <input type="text" id="inp-bunga" inputmode="decimal" data-fmt="dec" value="7,44" />
+                    <input type="text" id="inp-bunga" inputmode="decimal" data-fmt="dec" value="7,47" />
                     <span class="affix-suf">%</span>
                   </div>
                   <span class="field-err" id="err-bunga" hidden></span>
@@ -329,7 +332,7 @@
                 <div class="field">
                   <label for="inp-growth">Tumbuh harga</label>
                   <div class="input-affix">
-                    <input type="text" id="inp-growth" inputmode="decimal" data-fmt="dec" value="1,34" />
+                    <input type="text" id="inp-growth" inputmode="decimal" data-fmt="dec" value="1,29" />
                     <span class="affix-suf">%</span>
                   </div>
                 </div>
@@ -383,12 +386,13 @@
           <div class="hitung-hasil">
             <div id="calc-empty-state" class="kartu calc-empty-box">
               <span>Isi harga beli untuk menghitung</span>
-              <button type="button" class="btn btn-lamp" id="btn-calc-sample">Isi contoh Rp 1,5 miliar</button>
+              <button type="button" class="btn btn-lamp" id="btn-calc-sample">Isi contoh rumah yang disewakan</button>
             </div>
             <section class="kartu" id="calc-result-wrap" aria-live="polite" hidden>
               <div class="calc-kpis" id="calc-kpis"></div>
               <p class="calc-sentence" id="calc-sentence"></p>
               <p class="calc-subline" id="calc-total-line"></p>
+              <p class="calc-subline" id="calc-contoh-note" hidden>Angka contoh, bukan data pasar: harga Rp 1,5 miliar dan sewa Rp 5 juta per bulan. Ganti dengan angkamu.</p>
               <p class="calc-subline" id="calc-rent-note" hidden>Tanpa sewa, hasil hanya berasal dari kenaikan harga dikurangi biaya.</p>
               <div class="svg-chart" id="calc-mc-chart"></div>
               <div id="calc-warnings"></div>
@@ -457,7 +461,7 @@
           </div>
           <section class="kartu">
             <h2>Harga rumah baru di 18 kota</h2>
-            <p class="ket">Perubahan setahun, survei Bank Indonesia triwulan II 2026.</p>
+            <p class="ket" id="kota18-ket">Perubahan setahun, survei Bank Indonesia.</p>
             <div class="svg-chart" id="data-kota18-chart"></div>
           </section>
         </div>

@@ -851,6 +851,7 @@ function resetCalcDefaults() {
   document.getElementById('bench-sbn').value = fmtInputDec(ac.sbn_10y.nilai_pct, 2);
   document.getElementById('bench-emas').value = fmtInputDec(sp.emas_idr.cagr_tahunan_pct ?? 0, 2);
   document.getElementById('bench-ihsg').value = fmtInputDec(sp.ihsg.cagr_tahunan_pct ?? 0, 2);
+  document.getElementById('calc-contoh-note').hidden = true;
   ['harga', 'luas', 'dp', 'bunga', 'tenor', 'sewa', 'vacancy', 'ipl', 'periode', 'inflasi'].forEach((id) => setFieldError(id, ''));
 }
 
@@ -1231,12 +1232,16 @@ function wireEvents() {
   // Tombol Isi contoh
   document.getElementById('btn-calc-sample')?.addEventListener('click', () => {
     document.getElementById('inp-harga').value = '1.500.000.000';
+    document.getElementById('inp-sewa').value = '5.000.000';
+    setRentedMode(true);
     recomputeCalculator();
+    document.getElementById('calc-contoh-note').hidden = false;
   });
 
   // Kalkulator events
   document.getElementById('view-kalkulator')?.addEventListener('input', (e) => {
     if (e.target.id === 'calc-kel-search') return;
+    if (['inp-harga', 'inp-sewa'].includes(e.target.id)) document.getElementById('calc-contoh-note').hidden = true;
     recomputeCalculator();
   });
   document.getElementById('view-kalkulator')?.addEventListener('change', recomputeCalculator);

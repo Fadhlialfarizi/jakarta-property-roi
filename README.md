@@ -31,7 +31,7 @@ Antarmuka menggunakan tema **"CITY LIGHT"**: gelap, tenang, cepat, peta jadi pus
 
 | Sumber Data | Cakupan | Periode | Tanggal Akses | Keterbatasan |
 | :--- | :--- | :--- | :--- | :--- |
-| **Bank Indonesia — SHPR TW II 2026 (PDF resmi 6 hal.)** | Nasional (18 kota) & agregat `Jabodebek-Banten` | `2021-Q1 – 2026-Q2` (Nas) / `2022-Q1 – 2026-Q2` (Jab) | `2026-12-25` | Hanya harga **pasar primer** (developer); Jakarta digabung dalam Jabodebek-Banten (bukan per kota/kecamatan). |
+| **Bank Indonesia — SHPR TW III 2026 (PDF resmi 6 hal.)** | Nasional (18 kota) & agregat `Jabodebek-Banten` | `2021-Q1 – 2026-Q3` (Nas) / `2022-Q1 – 2026-Q3` (Jab) | `2026-12-27` | Hanya harga **pasar primer** (developer); Jakarta digabung dalam Jabodebek-Banten (bukan per kota/kecamatan). |
 | **cahyadsn/wilayah_boundaries** (`MIT License`) | **267 kelurahan, 44 kecamatan, 6 kota DKI** | Kepmendagri No. 300.2.2-2430 Tahun 2025 | `2026-12-25` | Batas digital administratif untuk visualisasi makro, bukan kadastral BPN. |
 | **OpenStreetMap — Overpass API** (`ODbL 1.0`) | Jalur MRT/LRT & tol (`43,0 KB`), **109 stasiun MRT/LRT/KRL & 3.855 halte TransJakarta** (`48,5 KB`, `transit_accessibility.json`), serta **409 RS, 220 Mal, 185 Kampus & 4.149 Sekolah** (`38,7 KB`, `amenities_jakarta.json`) | Disimplifikasi lokal | `2026-12-26` | Jarak lurus (Haversine) dari sentroid kelurahan ke titik fasilitas OSM; bukan waktu jalan kaki. |
 | **cahyadsn/wilayah** (`MIT License`) | **6 kota/kabupaten administrasi DKI** (`demographics_jakarta.json`, `3,2 KB`): 11,04 jt jiwa, 661,5 km² | Kepmendagri No. 300.2.2-2138/2025 & BIG 2024 | `2026-12-26` | Data tersedia pada tingkat **kota/kabupaten administrasi**, bukan per kelurahan. |
