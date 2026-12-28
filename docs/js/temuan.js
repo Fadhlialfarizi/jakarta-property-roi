@@ -151,6 +151,6 @@ export function renderMetode(host, { official, transit }) {
       <h2>Cara membaca angkanya</h2>
       <p class="ket">P10, P50, dan P90 berarti 10%, 50%, dan 90% simulasi menghasilkan angka di bawahnya. Hasil riil sudah dikurangi inflasi.</p>
       <p class="ket">ρ (Spearman) dekat 1 atau −1 berarti dua ukuran naik turun bersama. Itu bukan bukti sebab akibat.</p>
-      <p class="ket">Kode, data, dan pengujian ada di <a href="https://github.com/Muhamad-Fadhli-Alfarizi/jakarta-property-roi" target="_blank" rel="noopener noreferrer">repo GitHub</a>.</p>
+      <p class="ket">Kode, data, dan pengujian ada di <a href="https://github.com/Fadhlialfarizi/jakarta-property-roi" target="_blank" rel="noopener noreferrer">repo GitHub</a>.</p>
     </section>`;
 }

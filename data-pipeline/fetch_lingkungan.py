@@ -28,7 +28,7 @@ from typing import Any, Callable, Iterable
 ROOT = Path(__file__).resolve().parent.parent
 GEO_PATH = ROOT / "docs" / "data" / "kelurahan_jakarta.geojson"
 OUT_PATH = ROOT / "docs" / "data" / "lingkungan_jakarta.json"
-UA = "JakartaPropertyROIObservatory/1.0 (https://github.com/Muhamad-Fadhli-Alfarizi/jakarta-property-roi)"
+UA = "JakartaPropertyROIObservatory/1.0 (https://github.com/Fadhlialfarizi/jakarta-property-roi)"
 
 BBOX = "-6.375,106.680,-6.080,106.975"
 LAT0, LNG0, LAT1, LNG1 = -6.375, 106.680, -6.080, 106.975

@@ -34,7 +34,7 @@ GEO_PATH = ROOT / "docs" / "data" / "kelurahan_jakarta.geojson"
 IMG_DIR = ROOT / "docs" / "assets" / "kelurahan"
 OUT_JSON = ROOT / "docs" / "data" / "kelurahan-media.json"
 
-UA = "JakartaPropertyROIObservatory/1.0 (https://github.com/Muhamad-Fadhli-Alfarizi/jakarta-property-roi)"
+UA = "JakartaPropertyROIObservatory/1.0 (https://github.com/Fadhlialfarizi/jakarta-property-roi)"
 ALLOWED_LICENSE_RE = re.compile(r"^(cc0|cc[- ]by|public domain|pdm|no restrictions)", re.IGNORECASE)
 TAG_RE = re.compile(r"<[^>]+>")
 UKURAN = (640, 360)

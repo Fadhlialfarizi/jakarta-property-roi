@@ -3,8 +3,8 @@
 **Observatorium & Kalkulator ROI Properti Residensial DKI Jakarta (Data Terbuka)**
 
 > Portofolio Slot `#03` — Muhamad Fadhli Alfarizi (Statistika, Universitas Padjadjaran).  
-> Repo URL: `https://github.com/Muhamad-Fadhli-Alfarizi/jakarta-property-roi`  
-> Live GitHub Pages: `https://muhamad-fadhli-alfarizi.github.io/jakarta-property-roi/`
+> Repo URL: `https://github.com/Fadhlialfarizi/jakarta-property-roi`  
+> Live GitHub Pages: `https://fadhlialfarizi.github.io/jakarta-property-roi/`
 
 ---
 
