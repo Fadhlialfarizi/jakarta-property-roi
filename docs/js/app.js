@@ -940,7 +940,39 @@ function resetCalcDefaults() {
 }
 
 let lastCalc = null;
+let calcTimer = null;
+let lastSim = { key: null, mc: null };
+const simKey = (inputs) => JSON.stringify([inputs, state.taxCfg]);
+
+/** Simulasi memakai seed tetap, jadi input yang sama selalu memberi hasil yang sama. */
+function simulate(inputs) {
+  const key = simKey(inputs);
+  if (lastSim.key !== key) {
+    lastSim = {
+      key,
+      mc: runMonteCarloSimulation(inputs, state.taxCfg, {
+        iterations: 2000, seed: 2026, sdGrowthPct: inputs.sdGrowthPct, sdInflationPct: 1.0, sdVacancyPct: 8.0,
+      }),
+    };
+  }
+  return lastSim.mc;
+}
+
+/** Saat mengetik, simulasi baru menunggu jeda 250 ms. Input tidak valid dan hasil yang sudah ada tampil langsung. */
+function scheduleCalculator() {
+  const { empty, errors, inputs } = readAndValidateCalcInputs();
+  if (empty || errors.length || !inputs || simKey(inputs) === lastSim.key) {
+    recomputeCalculator();
+    return;
+  }
+  clearTimeout(calcTimer);
+  calcTimer = setTimeout(recomputeCalculator, 250);
+}
+
+function flushCalculator() { if (calcTimer !== null) recomputeCalculator(); }
 function recomputeCalculator() {
+  clearTimeout(calcTimer);
+  calcTimer = null;
   if (!state.taxCfg || !state.market || !state.benchmarks) return;
   const isKpr = document.getElementById('inp-skema').value === 'kpr';
   document.querySelectorAll('[data-kpr-only]').forEach((el) => { el.style.display = isKpr ? '' : 'none'; });
@@ -983,9 +1015,7 @@ function recomputeCalculator() {
     ihsgPct: parseIdNumber(document.getElementById('bench-ihsg').value) || 0,
   };
   const roi = calculatePropertyRoi(inputs, state.taxCfg);
-  const mc = runMonteCarloSimulation(inputs, state.taxCfg, {
-    iterations: 2000, seed: 2026, sdGrowthPct: inputs.sdGrowthPct, sdInflationPct: 1.0, sdVacancyPct: 8.0,
-  });
+  const mc = simulate(inputs);
   const assets = compareAlternativeAssets(inputs.periodeTahun, inputs.inflasiPct, rates, state.taxCfg);
   const warnings = checkAssumptionWarnings(inputs, state.market, state.benchmarks);
   const kelObj = state.allKelMap.get(inputs.kodeKel);
@@ -1330,7 +1360,7 @@ function wireEvents() {
   document.getElementById('view-kalkulator')?.addEventListener('input', (e) => {
     if (e.target.id === 'calc-kel-search') return;
     if (['inp-harga', 'inp-sewa'].includes(e.target.id)) document.getElementById('calc-contoh-note').hidden = true;
-    recomputeCalculator();
+    scheduleCalculator();
   });
   document.getElementById('view-kalkulator')?.addEventListener('change', recomputeCalculator);
   document.getElementById('btn-calc-reset')?.addEventListener('click', () => {
@@ -1338,6 +1368,7 @@ function wireEvents() {
     recomputeCalculator();
   });
   document.getElementById('btn-calc-csv')?.addEventListener('click', () => {
+    flushCalculator();
     if (lastCalc) exportCalcCsv(lastCalc.inputs, lastCalc.roi, lastCalc.mc, lastCalc.assets);
   });
   document.querySelectorAll('[data-hasil]').forEach((b) => b.addEventListener('click', () => {
@@ -1349,6 +1380,7 @@ function wireEvents() {
     document.getElementById('calc-kepekaan').hidden = b.dataset.hasil !== 'kepekaan';
   }));
   document.getElementById('btn-calc-save-a')?.addEventListener('click', () => {
+    flushCalculator();
     if (!lastCalc) return;
     state.savedScenarioA = {
       inputs: { ...lastCalc.inputs },
@@ -1359,6 +1391,7 @@ function wireEvents() {
     renderCompareBox();
   });
   document.getElementById('btn-calc-copy')?.addEventListener('click', async (e) => {
+    flushCalculator();
     if (!lastCalc) return;
     const btn = e.currentTarget;
     const txt = buildCalcSummaryText(lastCalc.inputs, lastCalc.roi, lastCalc.mc, lastCalc.assets, lastCalc.kelName);
@@ -1449,6 +1482,8 @@ async function boot() {
   const initHash = readHashState();
   const startInDashboard = IS_DEV || rawHash === 'dashboard' || Boolean(initHash.tab || initHash.metric || initHash.kel);
 
+  // Hasil model hanya menambah lapisan. Tanpa berkas ini dashboard tetap berjalan.
+  const modelSpasial = fetch('data/spatial_models_jakarta.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const [marketRes, benchRes, regRes, kelGeoRes, kotaGeoRes, ctxRes, trRes, amRes, demoRes, swRes, taxRes, mediaRes, offRes, lingRes, coverMediaRes] = await Promise.all([
     fetch('data/market_summary.json'),
     fetch('data/benchmarks.json'),
@@ -1475,8 +1510,7 @@ async function boot() {
   state.benchmarks = await benchRes.json();
   state.official = await offRes.json();
   state.lingkungan = await lingRes.json();
-  // Hasil model hanya menambah lapisan. Tanpa berkas ini dashboard tetap berjalan.
-  state.modelSpasial = await fetch('data/spatial_models_jakarta.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  state.modelSpasial = await modelSpasial;
   state.repoRegionMetrics = attachContext(await regRes.json(), state.official, state.lingkungan, state.modelSpasial);
   state.kelGeojson = await kelGeoRes.json();
   state.kotaGeojson = await kotaGeoRes.json();
