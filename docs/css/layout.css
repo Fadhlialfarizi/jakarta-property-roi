@@ -84,8 +84,6 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  isolation: isolate;
-  contain: layout style paint;
   border: 0;
   border-radius: 0;
   box-shadow: none;
@@ -96,7 +94,7 @@
   top: var(--jarak);
   left: var(--jarak);
   right: var(--jarak);
-  z-index: 26;
+  z-index: 32;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -114,7 +112,7 @@
   box-shadow: var(--surface-hi), var(--shadow-float);
 }
 .search-input { font-size: var(--fs-13); }
-.map-atas .search-listbox { border-radius: 14px; margin-top: 6px; }
+.map-atas .search-listbox { z-index: 45; border-radius: 14px; margin-top: 6px; }
 
 /* Quick Layer Pills ala Google Maps */
 .quick-layers {
@@ -174,6 +172,7 @@
   top: calc(var(--jarak) + 44px + 10px);
   left: var(--jarak);
   bottom: var(--jarak);
+  height: auto;
   width: var(--panel-w);
   z-index: 24;
   border-radius: var(--radius-panel);
@@ -310,7 +309,9 @@
   left: calc(var(--panel-w) + var(--jarak) * 2);
   right: var(--jarak);
   bottom: calc(var(--jarak) + 46px);
-  height: var(--strip-h);
+  height: auto;
+  min-height: 204px;
+  max-height: calc(100% - 140px);
   z-index: 22;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-panel);
@@ -564,16 +565,22 @@
   min-width: 0;
   min-height: 0;
   height: 100%;
-  overflow: hidden;
-  padding: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+  padding: 0 2px 14px 0;
 }
+.hitung-hasil { padding-bottom: 58px; }
+.hitung-isian > *, .hitung-hasil > * { flex-shrink: 0; }
 .hitung-isian .kartu { padding: 10px 12px; gap: 6px; }
 .kolom { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .data-scroll {
   flex: 1 1 auto;
   min-height: 0;
-  overflow: hidden;
-  padding: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+  padding: 0 2px 14px 0;
 }
 .tabel-sumber thead { display: none; }
 .tabel-sumber tbody {
@@ -705,23 +712,31 @@
 .popover-sec-title { font-size: var(--fs-13); text-transform: none; letter-spacing: 0; color: var(--text-1); }
 .popover-disclaimer { border: 0; background: var(--bg-2); font-size: var(--fs-13); }
 
-/* ---------- Layar sedang ---------- */
-@media (max-width: 1279px) and (min-width: 1024px) {
+/* ---------- Layar sedang (1024px – 1360px laptop umum) ---------- */
+@media (max-width: 1360px) and (min-width: 1024px) {
   :root { --panel-w: 320px; }
   .quick-pill { padding: 0 10px; font-size: 11.5px; }
   .grafik { padding-inline: 12px; }
   .baris { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 6px; }
   #g-sebaran .baris { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; }
   #g-hubungan .histo-sumbu span:last-child { display: none; }
-  .map-btn-label { display: none; }
+  .map-btn-label, .map-scale-bar { display: none; }
+  .map-legend { max-width: calc(100% - var(--panel-w) - 340px); }
+  .hal-peta.is-panel-collapsed .map-legend { max-width: calc(100% - 340px); }
+}
+
+@media (max-width: 1279px) and (min-width: 1024px) {
   .data-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 1024px) and (max-height: 800px) {
   :root { --strip-h: 204px; }
   .grafik { padding: 9px 14px 10px; gap: 5px; }
-  .baris { min-height: 20px; }
+  .baris { min-height: 21px; }
   .histo, .sebar { min-height: 48px; }
+  .hitung-isian .field input,
+  .hitung-isian .field select,
+  .hitung-isian .input-affix { height: 30px; font-size: 12px; }
 }
 
 /* ---------- Layar kecil: peta di atas, panel geser, menu di bawah ---------- */

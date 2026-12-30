@@ -277,10 +277,10 @@
 .tampil-btn:hover { background: var(--bg-2); border-color: var(--line); color: var(--text-1); }
 .popover-body.catatan-tampilan { display: none; flex-direction: row; gap: 8px; padding-bottom: 0; }
 .catatan-tampilan .tampil-btn { flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border-color: var(--line-strong); }
-.mobile-tema-btn { display: none; }
+.map-kontrol .mobile-tema-btn { display: none; }
 
 @media (max-width: 1023px) {
   .menu-tampilan { display: none; }
   .popover-body.catatan-tampilan { display: flex; }
-  .mobile-tema-btn { display: inline-flex; padding: 0; width: 40px; }
+  .map-kontrol .mobile-tema-btn { display: inline-flex; padding: 0; width: 40px; }
 }

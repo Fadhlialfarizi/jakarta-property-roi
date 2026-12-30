@@ -100,8 +100,11 @@ summary:focus-visible,
   min-height: 0;
   width: 100%;
   height: 100%;
-  overflow: hidden;
   background: #050912;
+}
+
+.map-canvas {
+  contain: strict;
 }
 
 .side-panel {
