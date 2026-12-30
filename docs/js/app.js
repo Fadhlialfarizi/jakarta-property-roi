@@ -5,9 +5,10 @@
  */
 
 import { hydrateIcons } from './icons.js';
-import { siapkanTema } from './tema.js';
+import { siapkanTema } from './tema.js?v=31';
 import { siapkanBahasa } from './bahasa.js';
-import { createCoverController } from './cover.js';
+import { createCoverController } from './cover.js?v=32';
+import { createAsistenDrawer } from './asisten-ui.js?v=33';
 import { createCityLightMap, getMetricValue, totalBanjir, MODEL_METRICS } from './jakarta-map.js';
 import { LAPISAN, GRUP_LAPISAN, LISA_NAMA, pembacaNilai } from './layers.js';
 import { renderStrip } from './strip.js';
@@ -37,7 +38,7 @@ import {
   renderSourcesPopover,
   buildCalcSummaryText,
   exportCalcCsv,
-} from './ui.js';
+} from './ui.js?v=32';
 
 const IS_DEV = new URLSearchParams(window.location.search).get('dev') === '1';
 const VALID_TABS = new Set(['wilayah', 'kalkulator', 'data', 'temuan']);
@@ -87,6 +88,9 @@ const state = {
   calcIndex: -1,
   usingLocalCsv: false,
   coverCtrl: null,
+  asisten: null,
+  panelCollapsed: false,
+  stripOpen: false,
   inCover: true,
   updateStageSize: null,
 };
@@ -397,6 +401,7 @@ function activateStationRadius(station, radiusKm = 1.5) {
   }
   matches.sort((a, b) => a.distKm - b.distKm);
   state.activeStation = { station, radiusKm, matches };
+  if (state.panelCollapsed) setPanelCollapsed(false);
   state.map?.focusStationRadius(station, radiusKm, new Set(matches.map((m) => m.item.kode_kel)));
   syncContextControlUi();
   if (state.activeTab !== 'wilayah') switchTab('wilayah');
@@ -574,6 +579,7 @@ function selectKelurahan(kode, animateMap = true, { preserveTab = false } = {}) 
   if (state.selectedKodeKel) {
     state.activeStation = null;
     state.map?.clearStationRadius();
+    if (state.panelCollapsed) setPanelCollapsed(false);
   }
   clearActiveKota();
   syncRiak();
@@ -591,6 +597,7 @@ function selectKelurahan(kode, animateMap = true, { preserveTab = false } = {}) 
   replayAnim(document.getElementById('view-wilayah'), 'is-panel-entering');
 
   document.getElementById('panel-scroll').scrollTop = 0;
+  state.asisten?.syncContext();
   if (!preserveTab && LAYAR_KECIL.matches && state.selectedKodeKel) {
     const sp = document.getElementById('side-panel');
     if (sp && sp.dataset.snap === 'ringkas') sp.dataset.snap = 'setengah';
@@ -620,9 +627,35 @@ function syncContextControlUi() {
   renderMapLegend(document.getElementById('map-legend'), state.activeMetric, state.map?.getScale(), mode, state.riak);
 }
 
+function setPanelCollapsed(collapsed) {
+  state.panelCollapsed = Boolean(collapsed);
+  const viewPeta = document.getElementById('view-peta');
+  const btn = document.getElementById('btn-toggle-panel');
+  viewPeta?.classList.toggle('is-panel-collapsed', state.panelCollapsed);
+  if (btn) {
+    btn.setAttribute('aria-expanded', String(!state.panelCollapsed));
+    const lbl = state.panelCollapsed ? 'Tampilkan panel' : 'Sembunyikan panel';
+    btn.setAttribute('aria-label', lbl);
+    btn.title = lbl;
+  }
+}
+
+function setStripOpen(open) {
+  state.stripOpen = Boolean(open);
+  const dock = document.getElementById('strip-dock');
+  const btn = document.getElementById('btn-toggle-strip');
+  if (dock && !LAYAR_KECIL.matches) dock.hidden = !state.stripOpen;
+  if (btn) {
+    btn.classList.toggle('is-active', state.stripOpen);
+    btn.setAttribute('aria-expanded', String(state.stripOpen));
+    btn.title = state.stripOpen ? 'Sembunyikan grafik' : 'Tampilkan grafik';
+  }
+}
+
 function syncLapisanUi() {
   document.getElementById('lapisan-aktif').textContent = LAPISAN[state.activeMetric].nama;
   document.querySelectorAll('#menu-lapisan [data-metric]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.metric === state.activeMetric)));
+  document.querySelectorAll('#quick-layers [data-quick-metric]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.quickMetric === state.activeMetric)));
 }
 
 function setMetric(metricKey) {
@@ -1020,6 +1053,7 @@ function recomputeCalculator() {
   const warnings = checkAssumptionWarnings(inputs, state.market, state.benchmarks);
   const kelObj = state.allKelMap.get(inputs.kodeKel);
   lastCalc = { inputs, roi, mc, assets, kelName: kelObj ? `${kelObj.nama_kel} · ${kelObj.nama_kota}` : inputs.kodeKel };
+  state.asisten?.syncContext();
 
   const p = mc.roiRiilTahunan;
   const pt = mc.roiRiilTotal;
@@ -1165,6 +1199,21 @@ function wireEvents() {
   document.querySelectorAll('.menu-btn[data-tab]').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
   document.querySelectorAll('[data-bagian]').forEach((b) => b.addEventListener('click', () => pilihBagianData(b.dataset.bagian)));
 
+  document.querySelectorAll('#quick-layers [data-quick-metric]').forEach((b) => {
+    b.addEventListener('click', () => setMetric(b.dataset.quickMetric));
+  });
+  document.getElementById('btn-toggle-panel')?.addEventListener('click', () => {
+    setPanelCollapsed(!state.panelCollapsed);
+  });
+  document.getElementById('btn-toggle-strip')?.addEventListener('click', () => {
+    setStripOpen(!state.stripOpen);
+  });
+  document.getElementById('btn-asisten')?.addEventListener('click', () => {
+    if (state.asisten?.isOpen()) {
+      if (state.stripOpen) setStripOpen(false);
+      if (window.innerWidth >= 1024 && window.innerWidth < 1200) setPanelCollapsed(true);
+    }
+  });
   const menu = document.getElementById('menu-lapisan');
   menu.addEventListener('click', (e) => {
     const b = e.target.closest('[data-metric]');
@@ -1224,8 +1273,14 @@ function wireEvents() {
   // Di layar kecil, grafik ikut di dalam panel geser
   const tataLetak = () => {
     const strip = document.getElementById('strip');
-    if (LAYAR_KECIL.matches) document.getElementById('panel-scroll').append(strip);
-    else document.getElementById('side-panel').before(strip);
+    const dock = document.getElementById('strip-dock');
+    if (LAYAR_KECIL.matches) {
+      document.getElementById('panel-scroll').append(strip);
+      if (dock) dock.hidden = true;
+    } else if (dock) {
+      dock.append(strip);
+      dock.hidden = !state.stripOpen;
+    }
     refreshWilayahPanel();
   };
   LAYAR_KECIL.addEventListener('change', tataLetak);
@@ -1274,6 +1329,7 @@ function wireEvents() {
       e.preventDefault();
       searchInp?.focus();
     } else if (e.key === 'Escape' && !document.querySelector('#menu-lapisan:popover-open')) {
+      if (state.asisten?.isOpen()) { state.asisten.close(true); return; }
       const pop = document.getElementById('sources-popover');
       if (pop && !pop.hidden) { setPopoverOpen(false); return; }
       if (state.activeStation) {
@@ -1468,6 +1524,7 @@ function enterDashboard({ tab = 'wilayah', metric = null, kodeKel = null, statio
 function enterCover() {
   if (!state.coverCtrl) return;
   setPopoverOpen(false);
+  state.asisten?.close(false);
   state.inCover = true;
   document.getElementById('app-shell')?.setAttribute('hidden', '');
   state.coverCtrl.show();
@@ -1499,7 +1556,7 @@ async function boot() {
     fetch('data/kelurahan-media.json'),
     fetch('data/official_context_jakarta.json'),
     fetch('data/lingkungan_jakarta.json'),
-    fetch('data/cover-media.json'),
+    fetch('data/cover-media.json?v=32'),
   ]);
   for (const r of [marketRes, benchRes, regRes, kelGeoRes, kotaGeoRes, ctxRes, trRes, amRes, demoRes, swRes, taxRes, mediaRes, offRes, lingRes]) {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -1671,6 +1728,12 @@ async function boot() {
       tooltip.style.transform = `translate3d(${Math.round(tx)}px, ${Math.round(ty)}px, 0)`;
     },
     onScaleChange: renderScaleBar,
+    getInsets: () => {
+      if (LAYAR_KECIL.matches) return { left: 10, right: 10, top: 62, bottom: 38 };
+      const left = state.panelCollapsed ? 14 : 348 + 28;
+      const bottom = state.stripOpen ? 204 + 68 : 58;
+      return { left, right: 20, top: 68, bottom };
+    },
   });
 
   renderMenuLapisan();
@@ -1681,6 +1744,93 @@ async function boot() {
     setPopoverOpen(false);
     switchTab('data');
   });
+  state.asisten = createAsistenDrawer({
+    rootEl: document.getElementById('asisten-drawer'),
+    triggerBtn: document.getElementById('btn-asisten'),
+    getContext: () => ({
+      kelurahan: state.activeRegionMetrics?.kelurahan || [],
+      allKelMap: state.allKelMap,
+      official: state.official,
+      transitAccess: state.transitAccess,
+      amenities: state.amenities,
+      spatialWeights: state.spatialWeights,
+      spatialAnalysis: state.spatialAnalysis,
+      market: state.market,
+      benchmarks: state.benchmarks,
+      taxCfg: state.taxCfg,
+      lastCalc,
+      selectedKodeKel: state.selectedKodeKel,
+      activeMetric: state.activeMetric,
+      hasSample: hasSample(),
+      lang: document.documentElement.lang || 'id',
+    }),
+    actions: {
+      selectKel: (kode) => {
+        if (!kode || !state.allKelMap.has(kode)) return;
+        if (state.activeTab !== 'wilayah') switchTab('wilayah');
+        selectKelurahan(kode, true);
+      },
+      setMetric: (metric) => {
+        if (state.activeTab !== 'wilayah') switchTab('wilayah');
+        setMetric(metric);
+      },
+      openCalcKel: (kode) => {
+        const k = state.allKelMap.get(kode);
+        if (k) hitungDiSini(k);
+      },
+      fillCalc: (inputs) => {
+        if (!inputs) return;
+        if (inputs.kodeKel) syncCalcKelLabel(inputs.kodeKel);
+        if (inputs.hargaBeli) document.getElementById('inp-harga').value = formatIdrDigits(Math.round(inputs.hargaBeli));
+        if (inputs.jenisProperti) document.getElementById('inp-jenis').value = inputs.jenisProperti;
+        if (inputs.luasM2) document.getElementById('inp-luas').value = String(Math.round(inputs.luasM2));
+        document.getElementById('inp-skema').value = inputs.pakaiKpr ? 'kpr' : 'tunai';
+        if (inputs.dpPct !== undefined) document.getElementById('inp-dp').value = fmtInputDec(inputs.dpPct, 2);
+        if (inputs.bungaKprPct !== undefined) document.getElementById('inp-bunga').value = fmtInputDec(inputs.bungaKprPct, 2);
+        if (inputs.tenorKprTahun !== undefined) document.getElementById('inp-tenor').value = String(Math.round(inputs.tenorKprTahun));
+        if (inputs.sewaBulanan > 0) {
+          setRentedMode(true);
+          document.getElementById('inp-sewa').value = formatIdrDigits(Math.round(inputs.sewaBulanan));
+        } else {
+          setRentedMode(false);
+          document.getElementById('inp-sewa').value = '0';
+        }
+        if (inputs.vacancyPct !== undefined) document.getElementById('inp-vacancy').value = fmtInputDec(inputs.vacancyPct, 1);
+        if (inputs.periodeTahun !== undefined) document.getElementById('inp-periode').value = String(Math.round(inputs.periodeTahun));
+        if (inputs.pertumbuhanHargaPct !== undefined) document.getElementById('inp-growth').value = fmtInputDec(inputs.pertumbuhanHargaPct, 2);
+        if (inputs.inflasiPct !== undefined) document.getElementById('inp-inflasi').value = fmtInputDec(inputs.inflasiPct, 1);
+        document.getElementById('calc-contoh-note').hidden = true;
+        switchTab('kalkulator');
+        recomputeCalculator();
+      },
+      openBanding: (a, b) => {
+        const daratan = (state.activeRegionMetrics?.kelurahan || []).filter((k) => k.wilayah_id !== 'kep_seribu');
+        if (!a || !state.allKelMap.has(a)) return;
+        bukaBanding({
+          kelurahan: daratan,
+          trMap: state.transitAccess?.kelurahan || {},
+          amMap: state.amenities?.kelurahan || {},
+          swMap: state.spatialWeights?.kelurahan || {},
+          awal: a,
+          kanan: b || null,
+          onHitung: hitungDiSini,
+          onBuka: (kode) => {
+            if (state.activeTab !== 'wilayah') switchTab('wilayah');
+            selectKelurahan(kode, true);
+          },
+        });
+      },
+      focusStation: (station) => {
+        if (station) activateStationRadius(station, 1.5);
+      },
+      applyScreener: (filters) => {
+        state.screener = { ...SCREENER_KOSONG, ...(filters || {}) };
+        if (state.activeTab !== 'wilayah') switchTab('wilayah');
+        applyScreener();
+      },
+      openTab: (tab) => switchTab(tab),
+    },
+  });
   refreshWilayahPanel();
   wireEvents();
 
@@ -1690,6 +1840,7 @@ async function boot() {
 
 /** Kanvas dan grafik menyimpan warna saat digambar, jadi perlu digambar ulang setelah tema berganti. */
 function gambarUlangSemua() {
+  state.coverCtrl?.pulseThemeShift?.();
   if (!state.map) return;
   state.map.setData(state.activeRegionMetrics, state.spatialAnalysis);
   syncContextControlUi();

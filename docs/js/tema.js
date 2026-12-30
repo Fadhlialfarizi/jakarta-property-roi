@@ -13,8 +13,11 @@ function pasang(tema) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tema === 'terang' ? '#EDF1F7' : '#060A12');
   pakaiWarnaPeta(tema === 'terang');
   for (const b of document.querySelectorAll('[data-aksi-tema]')) {
+    const mode = b.dataset.aksiTema;
     const teks = tema === 'terang' ? 'Mode gelap' : 'Mode terang';
-    b.innerHTML = `${iconSvg(tema === 'terang' ? 'bulan' : 'matahari', 18)}${b.dataset.aksiTema === 'lengkap' ? `<span>${teks}</span>` : ''}`;
+    const labelSingkat = tema === 'terang' ? 'Gelap' : 'Terang';
+    const suffix = mode === 'lengkap' ? `<span>${teks}</span>` : mode === 'label' ? `<span>${labelSingkat}</span>` : '';
+    b.innerHTML = `${iconSvg(tema === 'terang' ? 'bulan' : 'matahari', 18)}${suffix}`;
     b.title = teks;
     b.setAttribute('aria-label', teks);
   }

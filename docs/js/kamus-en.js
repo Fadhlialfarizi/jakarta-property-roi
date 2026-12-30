@@ -10,7 +10,7 @@
 const TETAP = {
   // Menu, halaman depan, peta
   'Beranda': 'Home', 'Temuan': 'Findings', 'Peta': 'Map', 'Kalkulator': 'Calculator', 'Data': 'Data', 'Catatan': 'Notes', 'Tutup': 'Close',
-  'Mode terang': 'Light mode', 'Mode gelap': 'Dark mode',
+  'Mode terang': 'Light mode', 'Mode gelap': 'Dark mode', 'Terang': 'Light', 'Gelap': 'Dark',
   'Loncat ke panel data': 'Skip to the data panel', 'Menu utama': 'Main menu', 'Navigasi cepat': 'Quick navigation',
   'Halaman depan Jakarta Property ROI Observatory': 'Jakarta Property ROI Observatory cover page',
   'Jakarta Property ROI Observatory, kembali ke beranda': 'Jakarta Property ROI Observatory, back to home', 'Kembali ke halaman depan': 'Back to the cover page',
@@ -19,7 +19,7 @@ const TETAP = {
   'PETA NILAI': 'LAND VALUE', 'PETA': 'LAND', 'NILAI': 'VALUE', 'TANAH': 'MAP', 'ANALISIS ROI': 'REALISTIC', 'ANALISIS': 'REALISTIC', 'REALISTIS': 'ANALYSIS', 'Pola Spasial': 'Spatial Pattern', 'Simulasi ROI': 'ROI Simulation',
   'Autokorelasi Moran’s I, LISA, dan klaster wilayah lintas lima kota administrasi.': 'Moran’s I autocorrelation, LISA, and area clusters across the five administrative cities.',
   'Monte Carlo 2.000 iterasi, biaya pajak DKI, dan pembanding deposito hingga IHSG.': 'Monte Carlo with # runs, Jakarta taxes, and benchmarks from time deposits to the stock index.',
-  'Tampilkan slide SCBD & Sudirman': 'Show the SCBD & Sudirman slide', 'Tampilkan slide Kuningan & Rasuna Said': 'Show the Kuningan & Rasuna Said slide', 'Tampilkan slide Sudirman & Dukuh Atas': 'Show the Sudirman & Dukuh Atas slide',
+  'Tampilkan slide Sudirman & Dukuh Atas': 'Show the Sudirman & Dukuh Atas slide', 'Tampilkan slide SCBD & Senayan': 'Show the SCBD & Senayan slide', 'Tampilkan slide Bundaran HI & Thamrin': 'Show the Bundaran HI & Thamrin slide',
   'Lokasi': 'Location', 'Halaman': 'Page', 'Cari kelurahan atau stasiun': 'Search kelurahan or station', 'Peta Interaktif': 'Interactive map', 'Kalkulator ROI': 'ROI calculator', 'Sumber & Data': 'Sources & data', 'Temuan utama': 'Key findings',
   'Choropleth 267 kelurahan': 'Choropleth of # kelurahan', 'Monte Carlo & perbandingan aset': 'Monte Carlo & asset comparison', 'Metodologi, Moran & impor CSV': 'Methods, Moran & CSV import', 'Lima hal yang terlihat dari data': 'Five things the data shows',
   'Pajak bumi 2026 per m²': '# land tax value per m²', 'K-Means 4 profil kota': 'K-Means, # area profiles', 'Moran lokal & tetangga': 'Local Moran & neighbors', 'Rel MRT/LRT/KRL & TJ': 'MRT/LRT/KRL rail & TJ', 'RS, mal, kampus, sekolah': 'Hospitals, malls, campuses, schools', '12 bulan kejadian resmi': '# months of official records', 'Elevasi DEM (mdpl)': 'DEM elevation (m)', 'Taman & hutan kota OSM': 'OSM parks & urban forest',
@@ -129,6 +129,16 @@ const TETAP = {
 
   // Bandingkan
   'Bandingkan': 'Compare', 'Bandingkan dua kelurahan': 'Compare two kelurahan', 'Tutup perbandingan': 'Close the comparison', 'Kelurahan pertama': 'First kelurahan', 'Kelurahan kedua': 'Second kelurahan', 'Kelurahan itu tidak ditemukan. Pilih dari daftar yang muncul saat mengetik.': 'That kelurahan was not found. Pick one from the list that appears as you type.', 'Pilih dua kelurahan yang berbeda.': 'Pick two different kelurahan.', 'Ukuran': 'Measure', 'Panjang batang adalah posisi di antara 261 kelurahan daratan, makin panjang makin besar angkanya. Angka tebal berwarna lebih baik untuk ukuran itu. NJOP, ketinggian, dan kepadatan tidak dinilai karena tergantung kebutuhanmu.': 'Bar length is the position among # mainland kelurahan; longer means a larger number. A bold colored number is better on that measure. NJOP, elevation, and density are not judged because they depend on what you need.', 'Hitung ROI': 'Calculate ROI',
+
+  // Asisten ROI
+  'Asisten': 'Assistant', 'Asisten ROI': 'ROI Assistant', 'Buka Asisten ROI': 'Open ROI Assistant', '267 kelurahan · Data lokal': '# kelurahan · Local data', 'Bersihkan': 'Clear', 'Bersihkan percakapan': 'Clear conversation', 'Tutup asisten': 'Close assistant', 'Riwayat percakapan': 'Conversation history', 'Tanya asisten ROI': 'Ask the ROI assistant', 'Tanya NJOP, bandingkan kelurahan, atau hitung ROI...': 'Ask NJOP, compare kelurahan, or calculate ROI...', 'Kirim': 'Send',
+  'Tanyakan angka NJOP, akses transit, banjir, perbandingan dua wilayah, atau langsung hitung simulasi ROI dari data lokal dashboard.': 'Ask about NJOP, transit access, floods, area comparisons, or run an instant ROI simulation using local dashboard data.',
+  'Berjalan 100% di browser tanpa API key dan tanpa angka karangan.': 'Runs #% locally in your browser with no API key and no fabricated numbers.',
+  'Estimasi berdasarkan asumsi, bukan nasihat keuangan.': 'Estimates based on assumptions, not financial advice.',
+  'NJOP adalah nilai tanah untuk pajak (bukan harga pasar).': 'NJOP is a taxable land value (not a market price).',
+  'Buka di Kalkulator': 'Open in Calculator', 'Buka Banding Lengkap': 'Open Full Comparison', 'Sorot Radius 1,5 km': 'Highlight # km Radius', 'Terapkan Filter di Peta': 'Apply Filter on Map', 'Lihat di Kalkulator': 'View in Calculator', 'Lihat di Peta': 'View on Map', 'Buka Kalkulator': 'Open Calculator', 'Buka Peta LISA': 'Open LISA Map', 'Buka Tab Temuan': 'Open Findings Tab', 'Buka Sumber di Data': 'Open Sources in Data',
+  'Bandingkan Melawai vs Tebet Barat': 'Compare Melawai vs Tebet Barat', 'Kelurahan dekat MRT NJOP di bawah 10 jt minim banjir': 'Kelurahan near MRT with NJOP under #M and low floods', 'Bagaimana kondisi pasar properti Jakarta?': 'How is the Jakarta property market?', 'Jelaskan hasil kalkulator': 'Explain the calculator result', 'Hitung ROI rumah 2M di Menteng DP 20% 10 tahun': 'Calculate ROI for a #B house in Menteng, #% DP, # years',
+  'Grafik': 'Charts', 'Tampilkan grafik': 'Show charts', 'Sembunyikan grafik': 'Hide charts', 'Sembunyikan panel': 'Hide panel', 'Tampilkan panel': 'Show panel', 'Lapisan cepat': 'Quick layers',
 };
 
 const KECIL = { SCBD: 1, ROI: 1, NJOP: 1 };

@@ -1,4 +1,4 @@
-/* Mode terang. Halaman depan tetap malam karena mengikuti fotonya. */
+/* Mode terang (opsional, disimpan di localStorage). Mode gelap tetap menjadi tampilan utama. */
 
 [data-tema='terang'] {
   color-scheme: light;
@@ -7,57 +7,235 @@
   --bg-2: #F1F4F9;
   --bg-3: #DDE4EF;
   --line: rgba(30, 50, 90, 0.14);
-  --line-strong: rgba(30, 50, 90, 0.28);
+  --line-strong: rgba(30, 50, 90, 0.24);
   --surface-hi: 0 0 0 rgba(0, 0, 0, 0);
   --text-1: #14203A;
-  --text-2: #45546E;
+  --text-2: #43526C;
   --text-3: #5A6983;
-  --orange: #A35200;
+  --orange: #B45309;
   --lamp: #A35200;
   --lamp-hot: #7A3D00;
-  --lamp-soft: rgba(224, 138, 30, 0.16);
-  --lamp-border: rgba(163, 82, 0, 0.4);
+  --lamp-soft: rgba(217, 119, 6, 0.14);
+  --lamp-border: rgba(163, 82, 0, 0.38);
   --cyan: #0B6E86;
   --cyan-soft: rgba(11, 110, 134, 0.12);
-  --cyan-border: rgba(11, 110, 134, 0.4);
+  --cyan-border: rgba(11, 110, 134, 0.38);
   --error: #B3261E;
-  --error-soft: rgba(179, 38, 30, 0.1);
-  --shadow-float: 0 18px 44px rgba(30, 50, 90, 0.22);
-  --shadow-card: 0 2px 8px rgba(30, 50, 90, 0.08);
+  --error-soft: rgba(179, 38, 30, 0.10);
+  --shadow-float: 0 12px 34px rgba(20, 32, 58, 0.16);
+  --shadow-card: 0 2px 10px rgba(20, 32, 58, 0.08);
 }
 
-[data-tema='terang'] .cover-view {
-  color-scheme: dark;
-  --bg-0: #060A12;
-  --bg-1: #0B1220;
-  --bg-2: #111A2E;
-  --bg-3: #17233D;
-  --line: rgba(148, 172, 212, 0.14);
-  --line-strong: rgba(148, 172, 212, 0.25);
-  --surface-hi: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  --text-1: #EFF3FA;
-  --text-2: #A6B4CC;
-  --text-3: #7D8DA8;
-  --orange: #F59E0B;
-  --lamp: #FFB547;
-  --lamp-hot: #FFE1A6;
-  --lamp-soft: rgba(255, 181, 71, 0.14);
-  --lamp-border: rgba(255, 181, 71, 0.34);
-  --cyan: #5CC8D7;
-  --shadow-float: 0 18px 44px rgba(2, 5, 12, 0.65);
+/* Cover tetap menampilkan skyline malam 4K dengan kontras tinggi,
+   namun kontrol & search bar ikut terang agar perpindahan mode langsung terasa. */
+[data-tema='terang'] .cover-view .cover-tema,
+[data-tema='terang'] .cover-view .cover-bahasa {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #14203A;
+}
+
+[data-tema='terang'] .cover-view .cover-tema:hover,
+[data-tema='terang'] .cover-view .cover-bahasa:hover {
+  background: #FFFFFF;
+  color: #0B1220;
+}
+
+[data-tema='terang'] .cover-view .cover-search {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(30, 50, 90, 0.18);
+  color: #14203A;
+  box-shadow: 0 18px 46px rgba(6, 10, 18, 0.36);
+}
+
+[data-tema='terang'] .cover-view .cover-fld {
+  color: #14203A;
+}
+
+[data-tema='terang'] .cover-view .cover-fld + .cover-fld::before {
+  background: rgba(30, 50, 90, 0.16);
+}
+
+[data-tema='terang'] .cover-view .cover-fld:hover,
+[data-tema='terang'] .cover-view .cover-fld:focus-within,
+[data-tema='terang'] .cover-view .cover-fld.is-open {
+  background: #F1F4F9;
+}
+
+[data-tema='terang'] .cover-view .cover-fld-ic {
+  color: #A35200;
+}
+
+[data-tema='terang'] .cover-view .cover-fld-lbl {
+  color: #5A6983;
+}
+
+[data-tema='terang'] .cover-view .cover-fld-val,
+[data-tema='terang'] .cover-view .cover-loc-input {
+  color: #14203A;
+}
+
+[data-tema='terang'] .cover-view .cover-loc-input::placeholder {
+  color: #5A6983;
+}
+
+[data-tema='terang'] .cover-view .cover-send {
+  background: #C46A08;
+  color: #FFFFFF;
+}
+
+[data-tema='terang'] .cover-view .cover-send:hover {
+  background: #A35200;
+}
+
+[data-tema='terang'] .cover-view .cover-pop {
+  background: #FFFFFF;
+  border-color: rgba(30, 50, 90, 0.2);
+  color: #14203A;
+  box-shadow: 0 18px 44px rgba(6, 10, 18, 0.30);
+}
+
+[data-tema='terang'] .cover-view .cover-pop-item {
+  color: #14203A;
+}
+
+[data-tema='terang'] .cover-view .cover-pop-item small {
+  color: #5A6983;
+}
+
+[data-tema='terang'] .cover-view .cover-pop-item:hover,
+[data-tema='terang'] .cover-view .cover-pop-item[aria-selected='true'] {
+  background: #F1F4F9;
+}
+
+[data-tema='terang'] .cover-view .cover-pop-item.is-active {
+  background: #FBEBD6;
+  color: #7A3D00;
+}
+
+/* Permukaan Dashboard Mode Terang */
+[data-tema='terang'] .menu {
+  background: #FFFFFF;
+  border-right-color: var(--line);
+}
+
+[data-tema='terang'] .map-stage {
+  background: #E6ECF4;
+}
+
+[data-tema='terang'] :is(
+  .map-atas .search-input-wrap,
+  .map-btn,
+  .map-legend,
+  .zoom-group,
+  .map-tooltip,
+  .chart-tooltip,
+  .quick-pill,
+  .panel-toggle-tab,
+  .strip-dock
+) {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: var(--line-strong);
   color: var(--text-1);
 }
 
-/* Permukaan yang warnanya tertulis langsung */
-[data-tema='terang'] .menu { background: #FFFFFF; }
-[data-tema='terang'] .map-stage { background: #E6ECF4; }
-[data-tema='terang'] :is(.map-atas .search-input-wrap, .map-btn, .map-legend, .zoom-group, .map-tooltip, .chart-tooltip) { background: rgba(255, 255, 255, 0.96); }
-[data-tema='terang'] .zoom-group .map-btn { background: transparent; }
-[data-tema='terang'] .map-btn.is-active { background: #FBEBD6; }
-[data-tema='terang'] :is(.btn-lamp, .btn-lamp:hover:not(:disabled), .skip-link) { color: #FFFFFF; }
-[data-tema='terang'] .field select.clean-select { color-scheme: light; }
-[data-tema='terang'] .side-panel { box-shadow: var(--shadow-card); }
-[data-tema='terang'] .wordmark-dot { background: #F08A00; }
+[data-tema='terang'] .zoom-group .map-btn {
+  background: transparent;
+  border: 0;
+}
+
+[data-tema='terang'] .quick-pill {
+  color: var(--text-2);
+}
+
+[data-tema='terang'] .quick-pill:hover,
+[data-tema='terang'] .map-btn:hover,
+[data-tema='terang'] .panel-toggle-tab:hover {
+  background: var(--bg-2);
+  color: var(--text-1);
+}
+
+[data-tema='terang'] :is(.map-btn.is-active, .quick-pill[aria-pressed='true']) {
+  background: #FBEBD6;
+  border-color: var(--lamp-border);
+  color: var(--lamp);
+}
+
+[data-tema='terang'] .menu-btn[aria-current='page'],
+[data-tema='terang'] .menu-btn[aria-expanded='true'] {
+  background: #FBEBD6;
+  border-color: var(--lamp-border);
+  color: var(--lamp);
+}
+
+[data-tema='terang'] :is(.btn-lamp, .btn-lamp:hover:not(:disabled), .skip-link) {
+  color: #FFFFFF;
+}
+
+[data-tema='terang'] .field select.clean-select {
+  color-scheme: light;
+}
+
+[data-tema='terang'] .side-panel {
+  background: #FFFFFF;
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-float);
+}
+
+[data-tema='terang'] .search-listbox {
+  background: #FFFFFF;
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-float);
+}
+
+/* Asisten ROI FAB & Drawer di Mode Terang */
+[data-tema='terang'] .asisten-fab {
+  background: rgba(255, 255, 255, 0.97);
+  border-color: var(--lamp-border);
+  color: #14203A;
+  box-shadow: var(--shadow-float);
+}
+
+[data-tema='terang'] .asisten-fab:hover {
+  background: #FBEBD6;
+  border-color: var(--lamp);
+}
+
+[data-tema='terang'] .asisten-drawer {
+  background: #FFFFFF;
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-float);
+}
+
+[data-tema='terang'] .asisten-feed {
+  background: #F4F7FB;
+}
+
+[data-tema='terang'] .asisten-bubble-bot,
+[data-tema='terang'] .asisten-welcome {
+  background: #FFFFFF;
+  border-color: var(--line);
+}
+
+[data-tema='terang'] .asisten-bubble-user {
+  background: #FBEBD6;
+  border-color: var(--lamp-border);
+  color: #14203A;
+}
+
+[data-tema='terang'] .asisten-act-btn.is-primary {
+  background: #FBEBD6;
+  border-color: var(--lamp-border);
+  color: #7A3D00;
+}
+
+[data-tema='terang'] .asisten-input {
+  background: #F4F7FB;
+  border-color: var(--line-strong);
+  color: #14203A;
+}
+
+[data-tema='terang'] .wordmark-dot { background: #D97706; }
 [data-tema='terang'] .scale-line { border-color: rgba(20, 32, 58, 0.6); }
 [data-tema='terang'] .scale-lbl { text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9); }
 [data-tema='terang'] :is(.legend-artery-line, .legend-dot i.legend-transit-line) { border-top-color: rgba(20, 32, 58, 0.6); }
@@ -94,15 +272,15 @@
 /* ---------- Tombol tema dan bahasa ---------- */
 .menu-tampilan { display: flex; flex-direction: column; gap: 4px; margin-top: auto; }
 .menu-tampilan + .menu-akhir { margin-top: 0; }
-.tampil-btn { display: grid; place-items: center; min-height: 40px; border: 1px solid transparent; border-radius: var(--radius-ctrl); background: transparent; color: var(--text-2); font-size: var(--fs-12); font-weight: 600; }
+.tampil-btn { display: grid; place-items: center; min-height: 38px; border: 1px solid transparent; border-radius: var(--radius-ctrl); background: transparent; color: var(--text-2); font-size: 11px; font-weight: 600; transition: background-color 160ms var(--ease-city), border-color 160ms var(--ease-city), color 160ms var(--ease-city); }
+.tampil-btn-label { display: flex; flex-direction: column; gap: 3px; min-height: 46px; padding: 4px 2px; font-weight: 500; }
 .tampil-btn:hover { background: var(--bg-2); border-color: var(--line); color: var(--text-1); }
 .popover-body.catatan-tampilan { display: none; flex-direction: row; gap: 8px; padding-bottom: 0; }
 .catatan-tampilan .tampil-btn { flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border-color: var(--line-strong); }
-.cover-bahasa { min-width: 44px; min-height: 40px; border: 0; background: none; color: var(--text-1); font-size: 13.5px; font-weight: 600; }
-.cover-bahasa:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mobile-tema-btn { display: none; }
 
 @media (max-width: 1023px) {
   .menu-tampilan { display: none; }
   .popover-body.catatan-tampilan { display: flex; }
-  .cover-bahasa { margin-left: auto; }
+  .mobile-tema-btn { display: inline-flex; padding: 0; width: 40px; }
 }

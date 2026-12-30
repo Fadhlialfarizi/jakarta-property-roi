@@ -22,16 +22,17 @@
   <meta name="twitter:image" content="https://fadhlialfarizi.github.io/jakarta-property-roi/og-image.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060A12' stroke='%232A3858' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23FFB547'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/kepekaan.css" />
-  <link rel="stylesheet" href="css/tokens.css?v=25" />
-  <link rel="stylesheet" href="css/tema-terang.css" />
-  <link rel="stylesheet" href="css/base.css?v=25" />
+  <link rel="stylesheet" href="css/tokens.css?v=33" />
+  <link rel="stylesheet" href="css/tema-terang.css?v=33" />
+  <link rel="stylesheet" href="css/base.css?v=33" />
   <link rel="stylesheet" href="css/banding.css" />
-  <link rel="stylesheet" href="css/components.css?v=25" />
-  <link rel="stylesheet" href="css/kawasan.css" />
-  <link rel="stylesheet" href="css/layout.css?v=25" />
-  <link rel="stylesheet" href="css/efek.css" />
-  <link rel="stylesheet" href="css/cover.css?v=25" />
-  <link rel="stylesheet" href="css/temuan.css" />
+  <link rel="stylesheet" href="css/components.css?v=33" />
+  <link rel="stylesheet" href="css/kawasan.css?v=33" />
+  <link rel="stylesheet" href="css/layout.css?v=33" />
+  <link rel="stylesheet" href="css/efek.css?v=33" />
+  <link rel="stylesheet" href="css/cover.css?v=33" />
+  <link rel="stylesheet" href="css/temuan.css?v=33" />
+  <link rel="stylesheet" href="css/asisten.css?v=33" />
 </head>
 <body>
   <a href="#side-panel" class="skip-link">Loncat ke panel data</a>
@@ -42,7 +43,6 @@
       <a class="cover-brand" href="#cover" data-cover-nav="wilayah" aria-label="Jakarta Property ROI Observatory">
         <span class="cover-brand-dot" aria-hidden="true"></span><span>Jakarta ROI</span>
       </a>
-      <span class="cover-vsep" aria-hidden="true"></span>
       <span class="cover-scope">267 Kelurahan · DKI Jakarta</span>
       <nav class="cover-links" aria-label="Navigasi cepat">
         <button type="button" class="cover-link" data-cover-nav="temuan">Temuan</button>
@@ -50,6 +50,7 @@
         <button type="button" class="cover-link" data-cover-nav="kalkulator">Kalkulator</button>
         <button type="button" class="cover-link" data-cover-nav="data">Data</button>
       </nav>
+      <button type="button" class="cover-tema" data-aksi-tema="ikon" aria-label="Mode terang" title="Mode terang"></button>
       <button type="button" class="cover-bahasa" data-aksi-bahasa data-tanpa-terjemah lang="en">EN</button>
       <button type="button" class="cover-cta" data-cover-nav="wilayah">
         <span>Buka Dashboard</span>
@@ -63,13 +64,8 @@
       <div class="cover-fade" aria-hidden="true"></div>
 
       <div class="cover-rail" id="cover-rail">
-        <div class="cover-ring" id="cover-r1" aria-hidden="true"></div>
-        <div class="cover-ring" id="cover-r2" aria-hidden="true"></div>
-        <div class="cover-conn" id="cover-conn" aria-hidden="true"></div>
-        <div class="cover-cap" id="cover-cap">
-          <div class="cover-bar" aria-hidden="true"></div>
-          <div class="cover-tx"><h3></h3><p></p></div>
-        </div>
+        <div class="cover-cap" id="cover-cap"><strong></strong><span></span></div>
+        <div class="cover-thumbs" id="cover-thumbs"></div>
       </div>
 
       <div class="cover-search" role="search" aria-label="Mulai eksplorasi properti Jakarta">
@@ -130,7 +126,7 @@
       <button type="button" class="menu-btn" data-tab="wilayah" aria-current="page"><span data-icon="map" data-icon-size="20"></span>Peta</button>
       <button type="button" class="menu-btn" data-tab="kalkulator"><span data-icon="calculator" data-icon-size="20"></span>Kalkulator</button>
       <button type="button" class="menu-btn" data-tab="data"><span data-icon="table" data-icon-size="20"></span>Data</button>
-      <div class="menu-tampilan"><button type="button" class="tampil-btn" data-aksi-tema="ikon"></button><button type="button" class="tampil-btn" data-aksi-bahasa data-tanpa-terjemah lang="en">EN</button></div>
+      <div class="menu-tampilan"><button type="button" class="tampil-btn tampil-btn-label" data-aksi-tema="label"></button><button type="button" class="tampil-btn" data-aksi-bahasa data-tanpa-terjemah lang="en">EN</button></div>
       <button type="button" class="menu-btn menu-akhir" id="btn-sources-popover" aria-expanded="false" aria-controls="sources-popover"><span data-icon="info" data-icon-size="20"></span>Catatan</button>
     </nav>
 
@@ -149,8 +145,15 @@
               </div>
               <ul id="kel-listbox" class="search-listbox" role="listbox" tabindex="-1" aria-label="Hasil pencarian" hidden></ul>
             </div>
+            <div class="quick-layers" id="quick-layers" role="group" aria-label="Lapisan cepat">
+              <button type="button" class="quick-pill" data-quick-metric="njop" aria-pressed="true">NJOP</button>
+              <button type="button" class="quick-pill" data-quick-metric="transit" aria-pressed="false">Transit</button>
+              <button type="button" class="quick-pill" data-quick-metric="amenities" aria-pressed="false">Fasilitas</button>
+              <button type="button" class="quick-pill" data-quick-metric="banjir" aria-pressed="false">Banjir</button>
+              <button type="button" class="quick-pill" data-quick-metric="lisa" aria-pressed="false">LISA</button>
+            </div>
             <button type="button" class="map-btn lapisan-btn" id="btn-lapisan" popovertarget="menu-lapisan" title="Ganti lapisan peta">
-              <span data-icon="layers" data-icon-size="16"></span><span id="lapisan-aktif">Nilai tanah (NJOP)</span><span data-icon="chevronDown" data-icon-size="14"></span>
+              <span data-icon="layers" data-icon-size="15"></span><span id="lapisan-aktif">Nilai tanah (NJOP)</span><span data-icon="chevronDown" data-icon-size="13"></span>
             </button>
             <span class="dev-badge" id="dev-badge" hidden>DATA UJI <button type="button" id="btn-exit-demo">Keluar</button></span>
           </div>
@@ -160,7 +163,9 @@
 
           <div class="map-kontrol">
             <div class="map-scale-bar" id="map-scale-bar" aria-hidden="true"></div>
-            <button type="button" class="map-btn" id="btn-toggle-transit" aria-pressed="false"><span data-icon="route" data-icon-size="16"></span><span class="map-btn-label">Jalur rel</span></button>
+            <button type="button" class="map-btn mobile-tema-btn" data-aksi-tema="ikon" aria-label="Mode terang" title="Mode terang"></button>
+            <button type="button" class="map-btn" id="btn-toggle-strip" aria-expanded="false" aria-controls="strip-dock" title="Tampilkan grafik"><span data-icon="table" data-icon-size="15"></span><span class="map-btn-label">Grafik</span></button>
+            <button type="button" class="map-btn" id="btn-toggle-transit" aria-pressed="false"><span data-icon="route" data-icon-size="15"></span><span class="map-btn-label">Jalur rel</span></button>
             <button type="button" class="map-btn" id="btn-kep-seribu">Kep. Seribu</button>
             <div class="zoom-group" role="group" aria-label="Kontrol zoom">
               <button type="button" class="map-btn" id="btn-zoom-in" aria-label="Perbesar"><span data-icon="plus" data-icon-size="16"></span></button>
@@ -172,7 +177,13 @@
           <div class="map-tooltip" id="map-tooltip" role="tooltip" hidden></div>
         </section>
 
-        <section class="strip" id="strip" aria-label="Grafik lapisan peta"></section>
+        <div class="strip-dock" id="strip-dock" hidden>
+          <section class="strip" id="strip" aria-label="Grafik lapisan peta"></section>
+        </div>
+
+        <button type="button" class="panel-toggle-tab" id="btn-toggle-panel" aria-expanded="true" aria-controls="side-panel" aria-label="Sembunyikan panel" title="Sembunyikan panel">
+          <span data-icon="chevronDown" data-icon-size="15"></span>
+        </button>
 
         <aside class="side-panel" id="side-panel" data-snap="setengah" aria-label="Profil wilayah">
           <button type="button" class="sheet-handle" id="sheet-handle" aria-label="Ubah tinggi panel"></button>
@@ -528,6 +539,11 @@
         </div>
       </div>
     </main>
+
+    <button type="button" class="asisten-fab" id="btn-asisten" aria-expanded="false" aria-controls="asisten-drawer" title="Buka Asisten ROI">
+      <span data-icon="asisten" data-icon-size="18"></span>
+      <span>Asisten</span>
+    </button>
   </div>
 
   <!-- ==================== CATATAN ==================== -->
@@ -540,6 +556,9 @@
     <div class="popover-body" id="sources-popover-body"></div>
   </div>
 
-  <script type="module" src="js/app.js?v=26"></script>
+  <!-- ==================== ASISTEN ROI (100% LOKAL) ==================== -->
+  <aside id="asisten-drawer" class="asisten-drawer" role="dialog" aria-label="Asisten ROI" hidden></aside>
+
+  <script type="module" src="js/app.js?v=33"></script>
 </body>
 </html>

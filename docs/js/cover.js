@@ -1,8 +1,7 @@
 /**
- * Page 1 — Editorial Cover Controller (Jakarta Property ROI Observatory)
- * Mengelola 3 slide foto gedung Jakarta, transisi mist hangat, rail orbital kanan,
- * pencarian autocomplete (267 kelurahan & 109 stasiun), dan perpindahan mulus
- * ke Page 2 Dashboard. Pause otomatis saat dashboard aktif agar 0% overhead.
+ * Page 1 — Minimalist Editorial Cover Controller (Jakarta Property ROI Observatory)
+ * Mengelola 3 slide foto malam Jakarta 2K–4K seragam, switcher vertikal minimalis kanan,
+ * pencarian autocomplete (267 kelurahan & 109 stasiun), dan perpindahan mulus ke Dashboard.
  */
 
 const LAYER_OPTIONS = [
@@ -17,36 +16,36 @@ const LAYER_OPTIONS = [
 ];
 
 const TAB_OPTIONS = [
-  { key: 'temuan', label: 'Temuan utama', desc: 'Lima hal yang terlihat dari data' },
   { key: 'wilayah', label: 'Peta Interaktif', desc: 'Choropleth 267 kelurahan' },
+  { key: 'temuan', label: 'Temuan utama', desc: 'Lima hal yang terlihat dari data' },
   { key: 'kalkulator', label: 'Kalkulator ROI', desc: 'Monte Carlo & perbandingan aset' },
   { key: 'data', label: 'Sumber & Data', desc: 'Metodologi, Moran & impor CSV' },
 ];
 
 const SLIDE_COPY = [
   {
-    eyebrow: 'SCBD · JAKARTA SELATAN',
-    title: ['JAKARTA', 'PROPERTY ROI'],
-    thumb: 0,
-    h: '267 Kelurahan',
-    p: 'Peta nilai tanah NJOP 2026, akses transit, dan catatan banjir seluruh DKI Jakarta.',
+    eyebrow: 'DUKUH ATAS · JAKARTA PUSAT',
+    title: ['Jakarta Property', 'ROI Observatory'],
+    sub: 'Peta nilai tanah NJOP 2026, akses transit, catatan banjir, dan simulasi ROI di 267 kelurahan DKI Jakarta.',
+    h: 'Sudirman & Dukuh Atas',
+    p: 'Jakarta Pusat',
     pos: 'center 52%',
   },
   {
-    eyebrow: 'KUNINGAN · JAKARTA SELATAN',
-    title: ['PETA NILAI', 'TANAH'],
-    thumb: 1,
-    h: 'Pola Spasial',
-    p: 'Autokorelasi Moran’s I, LISA, dan klaster wilayah lintas lima kota administrasi.',
-    pos: 'center 48%',
+    eyebrow: 'SCBD · JAKARTA SELATAN',
+    title: ['Pola Spasial', 'Nilai Tanah'],
+    sub: 'Autokorelasi Moran’s I, LISA, dan pengelompokan wilayah lintas lima kota administrasi.',
+    h: 'SCBD & Senayan',
+    p: 'Jakarta Selatan',
+    pos: 'center 50%',
   },
   {
-    eyebrow: 'DUKUH ATAS · JAKARTA PUSAT',
-    title: ['ANALISIS ROI', 'REALISTIS'],
-    thumb: 2,
-    h: 'Simulasi ROI',
-    p: 'Monte Carlo 2.000 iterasi, biaya pajak DKI, dan pembanding deposito hingga IHSG.',
-    pos: 'center 48%',
+    eyebrow: 'BUNDARAN HI · JAKARTA PUSAT',
+    title: ['Simulasi ROI', 'Tanpa Tebakan'],
+    sub: 'Monte Carlo 2.000 iterasi, pajak DKI terbaru, dan pembanding deposito hingga IHSG.',
+    h: 'Bundaran HI & Thamrin',
+    p: 'Jakarta Pusat',
+    pos: 'center 52%',
   },
 ];
 
@@ -64,11 +63,8 @@ export function createCoverController({
   const slidesWrap = rootEl.querySelector('#cover-slides');
   const mistEl = rootEl.querySelector('#cover-mist');
   const railEl = rootEl.querySelector('#cover-rail');
-  const r1El = rootEl.querySelector('#cover-r1');
-  const r2El = rootEl.querySelector('#cover-r2');
-  const connEl = rootEl.querySelector('#cover-conn');
+  const thumbsWrap = rootEl.querySelector('#cover-thumbs') || railEl;
   const capEl = rootEl.querySelector('#cover-cap');
-  const creditEl = rootEl.querySelector('#cover-credit');
 
   const locInput = rootEl.querySelector('#cover-kel-search');
   const locList = rootEl.querySelector('#cover-kel-listbox');
@@ -80,12 +76,12 @@ export function createCoverController({
   const tabPop = rootEl.querySelector('#cover-tab-pop');
   const goBtn = rootEl.querySelector('#cover-go');
 
-  let mediaItems = coverMediaItems.length
+  const mediaItems = coverMediaItems.length
     ? coverMediaItems
     : [
-        { id: 'sudirman', path: 'assets/cover/jakarta-sudirman.webp', thumb: 'assets/cover/thumb-sudirman.webp' },
-        { id: 'night-2', path: 'assets/cover/jakarta-night-2.webp', thumb: 'assets/cover/thumb-night-2.webp' },
-        { id: 'night-3', path: 'assets/cover/jakarta-night-3.webp', thumb: 'assets/cover/thumb-night-3.webp' },
+        { id: 'sudirman', night: 'assets/cover/sudirman-night.webp?v=32', day: 'assets/cover/sudirman-day.webp?v=32', thumb_night: 'assets/cover/thumb-sudirman-night.webp?v=32', thumb_day: 'assets/cover/thumb-sudirman-day.webp?v=32' },
+        { id: 'scbd', night: 'assets/cover/scbd-night.webp?v=32', day: 'assets/cover/scbd-day.webp?v=32', thumb_night: 'assets/cover/thumb-scbd-night.webp?v=32', thumb_day: 'assets/cover/thumb-scbd-day.webp?v=32' },
+        { id: 'bundaran-hi', night: 'assets/cover/bundaran-hi-night.webp?v=32', day: 'assets/cover/bundaran-hi-day.webp?v=32', thumb_night: 'assets/cover/thumb-bundaran-hi-night.webp?v=32', thumb_day: 'assets/cover/thumb-bundaran-hi-day.webp?v=32' },
       ];
 
   let kelurahanList = [];
@@ -105,10 +101,12 @@ export function createCoverController({
   let searchMatches = [];
   let searchIdx = -1;
 
-  // Build slides
+  // Bangun slide dengan pasangan lapisan Malam + Siang identik
   slidesWrap.innerHTML = '';
   const slideEls = SLIDE_COPY.map((copy, i) => {
     const media = mediaItems[i] || mediaItems[0];
+    const nightSrc = media.night || media.path;
+    const daySrc = media.day || nightSrc;
     const div = document.createElement('div');
     div.className = 'cover-slide';
     div.dataset.i = String(i);
@@ -116,107 +114,53 @@ export function createCoverController({
       .map((line) => line.split(' ').map((w) => `<span class="cw"><span>${w}</span></span>`).join(' '))
       .join('<br>');
     div.innerHTML = `
-      <div class="cover-ph" style="background-image:url('${media.path}');background-position:${copy.pos}"></div>
+      <div class="cover-ph">
+        <div class="cover-img is-night" style="background-image:url('${nightSrc}');background-position:${copy.pos}"></div>
+        <div class="cover-img is-day" style="background-image:url('${daySrc}');background-position:${copy.pos}"></div>
+      </div>
       <div class="cover-tint"></div>
-      <div class="cover-eyebrow">${copy.eyebrow}</div>
-      <div class="cover-ttl">${wordsHtml}</div>`;
+      <div class="cover-copy">
+        <div class="cover-eyebrow">${copy.eyebrow}</div>
+        <h1 class="cover-ttl">${wordsHtml}</h1>
+        <p class="cover-sub">${copy.sub}</p>
+      </div>`;
     div.style.zIndex = i === 0 ? '2' : '0';
     div.style.visibility = i === 0 ? 'visible' : 'hidden';
     slidesWrap.appendChild(div);
     return div;
   });
 
-  // Build orbital thumbs (order matches SLIDE_COPY thumb mapping)
-  const thumbBtns = mediaItems.slice(0, 3).map((media, i) => {
+  // Bangun 3 thumbnail switcher minimalis (ikut crossfade siang/malam)
+  thumbsWrap.innerHTML = '';
+  const thumbBtns = SLIDE_COPY.map((copy, i) => {
+    const media = mediaItems[i] || mediaItems[0];
+    const tNight = media.thumb_night || media.thumb || media.night || media.path;
+    const tDay = media.thumb_day || tNight;
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'cover-thumb';
+    btn.className = `cover-thumb${i === 0 ? ' on' : ''}`;
     btn.dataset.i = String(i);
-    btn.setAttribute('aria-label', `Tampilkan slide ${media.judul || media.id}`);
-    btn.style.backgroundImage = `url('${media.thumb || media.path}')`;
-    btn.addEventListener('click', () => {
-      const targetSlide = SLIDE_COPY.findIndex((s) => s.thumb === i);
-      if (targetSlide >= 0) go(targetSlide);
-    });
-    railEl.appendChild(btn);
+    btn.setAttribute('aria-label', `Tampilkan slide ${media.judul || copy.h}`);
+    btn.innerHTML = `
+      <span class="cover-thumb-img is-night" style="background-image:url('${tNight}')"></span>
+      <span class="cover-thumb-img is-day" style="background-image:url('${tDay}')"></span>`;
+    btn.addEventListener('click', () => go(i));
+    thumbsWrap.appendChild(btn);
     return btn;
   });
 
-  function updateCredit(i) {
-    if (!creditEl) return;
-    const m = mediaItems[i] || mediaItems[0];
-    if (!m) return;
-    creditEl.innerHTML = `Foto: ${m.pembuat} · <a href="${m.sumber_url}" target="_blank" rel="noopener noreferrer">${m.lisensi}</a>`;
-  }
-
-  function layoutRail(active, instant = false) {
-    if (window.innerWidth < 640) return;
-    const W = window.innerWidth;
-    const H = Math.max(window.innerHeight, 620);
-    const B = Math.max(92, Math.min(W * 0.106, 174));
-    const S = Math.max(44, Math.min(W * 0.052, 86));
-    const gap = Math.max(8, W * 0.009);
-    const cx = W * 0.87;
-    let y = 84 + H * 0.06;
-    const ti = SLIDE_COPY[active].thumb;
-    let activeCy = y + B / 2;
-
-    thumbBtns.forEach((t, i) => {
-      const d = i === ti ? B : S;
-      if (instant) t.style.transition = 'none';
-      t.style.width = `${d}px`;
-      t.style.height = `${d}px`;
-      t.style.left = `${cx - d / 2}px`;
-      t.style.top = `${y}px`;
-      t.classList.toggle('on', i === ti);
-      if (i === ti) activeCy = y + d / 2;
-      y += d + gap;
-      if (instant) {
-        void t.offsetWidth;
-        t.style.transition = '';
-      }
-    });
-
-    [
-      [r1El, B * 0.5 + W * 0.045],
-      [r2El, B * 0.5 + W * 0.098],
-    ].forEach(([el, rad]) => {
-      if (!el) return;
-      el.style.width = `${2 * rad}px`;
-      el.style.height = `${2 * rad}px`;
-      el.style.left = `${cx - rad}px`;
-      el.style.top = `${activeCy - rad}px`;
-    });
-
-    const L = Math.max(36, W * 0.044);
-    if (connEl) {
-      connEl.style.width = `${L}px`;
-      connEl.style.left = `${cx - B / 2 - L - W * 0.008}px`;
-      connEl.style.top = `${activeCy - 1.25}px`;
-    }
+  function updateRailState(active) {
+    thumbBtns.forEach((btn, i) => btn.classList.toggle('on', i === active));
     if (capEl) {
-      const bh = Math.max(76, W * 0.06);
-      capEl.querySelector('.cover-bar').style.height = `${bh}px`;
-      capEl.style.right = `${W - (cx - B / 2 - L - W * 0.008) + Math.max(14, W * 0.012)}px`;
-      capEl.style.top = `${activeCy - bh * 0.44}px`;
-    }
-  }
-
-  function setCaption(i, delayMs = 520) {
-    if (!capEl) return;
-    capEl.classList.remove('show');
-    capEl.querySelector('.cover-bar').style.transform = 'scaleY(0)';
-    if (connEl) connEl.style.transform = 'scaleX(0)';
-    setTimeout(() => {
-      if (paused) return;
-      capEl.querySelector('h3').textContent = SLIDE_COPY[i].h;
-      capEl.querySelector('p').textContent = SLIDE_COPY[i].p;
-      if (connEl) connEl.style.transform = 'scaleX(1)';
-      capEl.querySelector('.cover-bar').style.transform = 'scaleY(1)';
+      capEl.classList.remove('show');
       setTimeout(() => {
-        if (!paused) capEl.classList.add('show');
-      }, 140);
-    }, reduceMotion ? 0 : delayMs);
+        if (paused) return;
+        const m = mediaItems[active];
+        capEl.querySelector('strong').textContent = m?.judul || SLIDE_COPY[active].h;
+        capEl.querySelector('span').textContent = m?.lokasi || SLIDE_COPY[active].p;
+        capEl.classList.add('show');
+      }, reduceMotion ? 0 : 120);
+    }
   }
 
   function applyMask(el, p) {
@@ -246,8 +190,8 @@ export function createCoverController({
         return;
       }
       const sec = (performance.now() - t0) / 1000;
-      const sc = 1.04 + Math.min(sec, 12) * 0.0032;
-      ph.style.transform = `translate3d(${(px * -0.55).toFixed(2)}%, ${(py * -0.45).toFixed(2)}%, 0) scale3d(${sc.toFixed(4)}, ${sc.toFixed(4)}, 1)`;
+      const sc = 1.03 + Math.min(sec, 12) * 0.0028;
+      ph.style.transform = `translate3d(${(px * -0.45).toFixed(2)}%, ${(py * -0.35).toFixed(2)}%, 0) scale3d(${sc.toFixed(4)}, ${sc.toFixed(4)}, 1)`;
       kbRaf = requestAnimationFrame(tick);
     };
     kbRaf = requestAnimationFrame(tick);
@@ -256,7 +200,7 @@ export function createCoverController({
   function scheduleNext() {
     clearTimeout(timer);
     if (paused || reduceMotion) return;
-    timer = setTimeout(() => go((cur + 1) % SLIDE_COPY.length), 5600);
+    timer = setTimeout(() => go((cur + 1) % SLIDE_COPY.length), 6000);
   }
 
   function go(nextIdx) {
@@ -281,9 +225,7 @@ export function createCoverController({
       s.style.transform = 'none';
     });
 
-    layoutRail(nextIdx);
-    updateCredit(nextIdx);
-    setCaption(nextIdx, reduceMotion ? 0 : 480);
+    updateRailState(nextIdx);
 
     if (reduceMotion) {
       B.style.webkitMaskImage = 'none';
@@ -300,7 +242,7 @@ export function createCoverController({
     const pa = A.querySelector('.cover-ph');
     const pb = B.querySelector('.cover-ph');
     const t0 = performance.now();
-    const dur = 1150;
+    const dur = 1050;
 
     const frame = () => {
       if (paused) {
@@ -310,12 +252,12 @@ export function createCoverController({
       const t = Math.min(1, (performance.now() - t0) / dur);
       const e = easeInOutCubic(t);
       applyMask(B, e);
-      pb.style.transform = `translate3d(${((1 - e) * 1.8).toFixed(2)}%, 0, 0) scale3d(${(1.11 - 0.07 * e).toFixed(4)}, ${(1.11 - 0.07 * e).toFixed(4)}, 1)`;
-      pa.style.transform = `translate3d(${(-e * 1.8).toFixed(2)}%, 0, 0) scale3d(${(1.04 + 0.045 * e).toFixed(4)}, ${(1.04 + 0.045 * e).toFixed(4)}, 1)`;
+      pb.style.transform = `translate3d(${((1 - e) * 1.4).toFixed(2)}%, 0, 0) scale3d(${(1.09 - 0.06 * e).toFixed(4)}, ${(1.09 - 0.06 * e).toFixed(4)}, 1)`;
+      pa.style.transform = `translate3d(${(-e * 1.4).toFixed(2)}%, 0, 0) scale3d(${(1.03 + 0.04 * e).toFixed(4)}, ${(1.03 + 0.04 * e).toFixed(4)}, 1)`;
       if (mistEl) {
         const edge = 100 - (e * 135 - 17.5);
         mistEl.style.transform = `translate3d(${edge.toFixed(2)}vw, 0, 0)`;
-        mistEl.style.opacity = (Math.sin(Math.PI * t) * 0.92).toFixed(3);
+        mistEl.style.opacity = (Math.sin(Math.PI * t) * 0.85).toFixed(3);
       }
       if (t < 1) {
         requestAnimationFrame(frame);
@@ -448,7 +390,6 @@ export function createCoverController({
     onEnterDashboard?.(payload);
   }
 
-  // Event bindings
   layerBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
     const willOpen = layerPop.hidden;
@@ -523,9 +464,6 @@ export function createCoverController({
     px = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
     py = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
   };
-  const onResize = () => {
-    if (!paused) layoutRail(cur, true);
-  };
   const onVisibility = () => {
     if (document.hidden) {
       clearTimeout(timer);
@@ -536,12 +474,10 @@ export function createCoverController({
     }
   };
   window.addEventListener('pointermove', onPointerMove, { passive: true });
-  window.addEventListener('resize', onResize, { passive: true });
   document.addEventListener('visibilitychange', onVisibility);
 
   renderLayerPop();
   renderTabPop();
-  updateCredit(0);
 
   return {
     setData(kelurahan = [], stations = []) {
@@ -552,20 +488,17 @@ export function createCoverController({
       paused = false;
       rootEl.classList.remove('is-leaving');
       rootEl.hidden = false;
-      layoutRail(cur, true);
-      updateCredit(cur);
+      updateRailState(cur);
       if (heroEl.classList.contains('is-intro')) {
         setTimeout(() => {
           slideEls[0].querySelectorAll('.cw > span').forEach((s, i) => {
-            s.style.transition = `transform 1s var(--ease-city) ${i * 0.08}s`;
+            s.style.transition = `transform 0.9s var(--ease-city) ${i * 0.07}s`;
           });
           heroEl.classList.remove('is-intro');
-          setCaption(cur, reduceMotion ? 0 : 420);
           startKb();
           scheduleNext();
-        }, reduceMotion ? 0 : 120);
+        }, reduceMotion ? 0 : 100);
       } else {
-        setCaption(cur, 100);
         startKb();
         scheduleNext();
       }
@@ -588,12 +521,18 @@ export function createCoverController({
         rootEl.hidden = true;
         rootEl.classList.remove('is-leaving');
         done?.();
-      }, 320);
+      }, 300);
+    },
+    pulseThemeShift() {
+      if (!heroEl || reduceMotion) return;
+      heroEl.classList.remove('is-mode-shifting');
+      void heroEl.offsetWidth;
+      heroEl.classList.add('is-mode-shifting');
+      setTimeout(() => heroEl.classList.remove('is-mode-shifting'), 1000);
     },
     destroy() {
       this.pause();
       window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);
     },
   };

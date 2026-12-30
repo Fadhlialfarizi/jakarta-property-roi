@@ -233,6 +233,7 @@ export function createCityLightMap({
   onSelect,
   onHover,
   onScaleChange,
+  getInsets = null,
 }) {
   const ctx = ikutiTema(canvas.getContext('2d', { alpha: false }));
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -493,13 +494,21 @@ export function createCityLightMap({
     const bw = Math.max(1e-5, bbox[2] - bbox[0]);
     const bh = Math.max(1e-5, bbox[3] - bbox[1]);
     const isNarrow = width < 520;
-    const availW = Math.max(120, width - (isNarrow ? 16 : 24));
-    const availH = Math.max(120, height - (isNarrow ? 104 : 112));
+    const rawIns = getInsets ? (getInsets() || {}) : {};
+    const insL = Number(rawIns.left) || 0;
+    const insR = Number(rawIns.right) || 0;
+    const insT = Number(rawIns.top) || (isNarrow ? 58 : 66);
+    const insB = Number(rawIns.bottom) || (isNarrow ? 46 : 46);
+    const availW = Math.max(120, width - insL - insR - (isNarrow ? 16 : 28));
+    const availH = Math.max(120, height - insT - insB - 16);
     const s = Math.min(availW / bw, availH / bh) * padFactor;
+    const clampedS = Math.max(minScale, Math.min(maxScale, s));
+    const offsetX = (insR - insL) / (2 * clampedS);
+    const offsetY = (insB - insT) / (2 * clampedS);
     return {
-      cx: (bbox[0] + bbox[2]) / 2,
-      cy: (bbox[1] + bbox[3]) / 2,
-      scale: Math.max(minScale, Math.min(maxScale, s)),
+      cx: (bbox[0] + bbox[2]) / 2 + offsetX,
+      cy: (bbox[1] + bbox[3]) / 2 + offsetY,
+      scale: clampedS,
     };
   }
 
